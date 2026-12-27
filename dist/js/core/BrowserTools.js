@@ -38,8 +38,8 @@ class BrowserTools {
     register(
       'atlas_current',
       Language.english
-        ? 'View the current course, selected learning goal and level in Atlas. This excludes private notes.'
-        : '查看知图当前课程、选中的学习目标和掌握等级。不会返回私人笔记。',
+        ? 'View the current course, selected learning goal and level in Sam’s Notebook. This excludes private notes.'
+        : '查看 Sam’s Notebook 当前课程、选中的学习目标和掌握等级。不会返回私人笔记。',
       {},
       [],
       () => {
@@ -64,9 +64,9 @@ class BrowserTools {
     register(
       'atlas_draw',
       Language.english
-        ? 'Show original questions from the current topic or practice set in Atlas. Choose MCQ, written or lab ' +
+        ? 'Show original questions from the current topic or practice set in Sam’s Notebook. Choose MCQ, written or lab ' +
             'FRQ. Respect the AB-only filter in Calculus.'
-        : '只在知图显示所选考点或专项的原题，选择 MCQ、书面题或实验 FRQ。微积分遵守页面「只抽 AB」设置。',
+        : '只在 Sam’s Notebook 显示所选考点或专项的原题，选择 MCQ、书面题或实验 FRQ。微积分遵守页面「只抽 AB」设置。',
       {
         count: {
           type: 'integer',

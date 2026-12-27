@@ -183,7 +183,7 @@ button:is(
   a.text:hover:not(:active) {
     transform: translateY(-2px);
   }
-  button.wordmark:hover:not(:active) {
+  button.wordmark:hover:not(:active) .readerMark {
     transform: translateY(-2px) rotate(-6deg);
   }
   button.node:hover:not(:active) {

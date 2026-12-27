@@ -126,7 +126,8 @@ textarea:focus,
   padding-inline: 21px;
 }
 .wordmark {
-  line-height: 1;
+  font: 700 clamp(17px, 1.4vw, 20px)/1 var(--hand);
+  white-space: nowrap;
   color: var(--ink);
 }
 .readerMark {
@@ -135,8 +136,8 @@ textarea:focus,
   pointer-events: none;
 }
 .wordmark .readerMark {
-  width: 51px;
-  height: 51px;
+  width: 42px;
+  height: 42px;
 }
 .railOpen .readerMark {
   display: none;

@@ -177,7 +177,7 @@ class PdfExport {
       const a = document.createElement('a');
       a.href = url;
       a.download =
-        'Atlas_' +
+        'SamsNotebook_' +
         (Physics.isPhysicsBank()
           ? Physics.physicsEnglish().replaceAll(' ', '_')
           : ViewState.course === 'bc'

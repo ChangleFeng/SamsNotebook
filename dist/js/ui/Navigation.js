@@ -40,10 +40,10 @@ class Navigation {
         : '<aside class="rail" id="unitRail" aria-label="课程和单元"><div class="railBrand">') +
       Dom.button(
         'home',
-        StickFigures.readerMark,
+        StickFigures.readerMark + '<span>' + App.siteName + '</span>',
         'wordmark',
         '',
-        Language.english ? 'Back to course' : '返回课程首页',
+        App.siteName + (Language.english ? ' · Back to course' : ' · 返回课程首页'),
       ) +
       Dom.button(
         'rail',

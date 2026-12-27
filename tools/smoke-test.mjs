@@ -130,9 +130,12 @@ const {
 } = site;
 assert.equal(ViewState.course, 'stats');
 assert.equal(document.documentElement.lang, 'zh-CN');
+assert.match(document.title, /^Sam’s Notebook · /);
+assert.match(page.innerHTML, /<span>Sam’s Notebook<\/span>/);
 assert.match(page.innerHTML, /知识地图/);
 await Actions.action('language');
 assert.equal(document.documentElement.lang, 'en');
+assert.match(document.title, /^Sam’s Notebook · /);
 assert.match(page.innerHTML, /Make a test/);
 await Actions.action('language');
 assert.match(page.innerHTML, /组卷/);

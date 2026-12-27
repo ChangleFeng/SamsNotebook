@@ -41,7 +41,7 @@ class Layout {
         }),
       );
     } catch {}
-    document.title = c.name + (Language.english ? ' · Atlas' : ' · 知图 Atlas');
+    document.title = App.siteName + ' · ' + c.name;
     if (ViewState.page !== 'map') KnowledgeMap.focusedMap = false;
     if (
       PaperSelection.paperRun &&

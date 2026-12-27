@@ -65,7 +65,7 @@ class Backup {
         (Language.english
           ? '</div></div><div class="subsec"><h3>About the map</h3>' +
             '<p>Based on College Board course and exam descriptions for 2026–27. Study summaries are adapted for ' +
-            'Atlas. Shared objectives are rated in each context and counted once per code in the navigation. CSP ' +
+            'Sam’s Notebook. Shared objectives are rated in each context and counted once per code in the navigation. CSP ' +
             'uses big ideas. Cybersecurity skills follow official categories. The link between CSP 6.B and 5.6 is ' +
             'supplemental.</p>'
           : '</div></div><div class="subsec"><h3>关于这份地图</h3>' +
@@ -88,7 +88,7 @@ class Backup {
       ),
       a = document.createElement('a');
     a.href = url;
-    a.download = 'StudyAtlas-' + new Date().toISOString().slice(0, 10) + '.json';
+    a.download = 'SamsNotebook-' + new Date().toISOString().slice(0, 10) + '.json';
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -130,7 +130,7 @@ class Backup {
             (Language.english ? ' Physics 2 reviews,' : ' 条物理 2 复测记录、') +
             merged.emReview.length +
             (Language.english
-              ? ' E&M reviews.</p><p>Atlas keeps the latest level and note for each topic, along with your past ' +
+              ? ' E&M reviews.</p><p>Sam’s Notebook keeps the latest level and note for each topic, along with your past ' +
                 'ratings. The backup will set your sync options. You can back up your current work first.</p><div class="actions">'
               : ' 条电磁学复测记录。</p><p>同一项目取时间较新的等级和笔记，保留原有评级历史。同步开关采用备份中的设置。导入前可先导出当前备份。</p><div class="actions">') +
             Dom.button('merge', Language.english ? 'Combine records' : '确认合并', 'primary') +
@@ -140,7 +140,7 @@ class Backup {
       } catch {
         Dom.notify(
           Language.english
-            ? 'Couldn’t import this file. Choose a JSON backup from Atlas.'
+            ? 'Couldn’t import this file. Choose a JSON backup from Sam’s Notebook.'
             : '导入失败，请选择本应用导出的有效 JSON 备份',
         );
       }

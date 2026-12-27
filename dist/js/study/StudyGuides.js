@@ -11,8 +11,8 @@ class StudyGuides {
     const url = StudyGuides.guideURL(t.k);
     if (!url)
       return Language.english
-        ? '<div class="pdf"><small>Download the full Atlas page and open it in a browser to see this guide.</small></div>'
-        : '<div class="pdf"><small>请下载完整的知图网页，用浏览器打开后再查看学案。</small></div>';
+        ? '<div class="pdf"><small>Download the full Sam’s Notebook page and open it in a browser to see this guide.</small></div>'
+        : '<div class="pdf"><small>请下载完整的 Sam’s Notebook 网页，用浏览器打开后再查看学案。</small></div>';
     const toPage = (p) => url + '#page=' + p;
     const title = Dom.externalLink(
       toPage(t.pages[0]),

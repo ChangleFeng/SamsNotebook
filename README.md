@@ -1,4 +1,4 @@
-# StudyAtlas 网站源码
+# Sam’s Notebook 网站源码
 
 从 [App.js](dist/js/core/App.js) 看启动过程，或直接用 VS Code 的 `⌘P` 输入文件名。每个功能类放在同名的 `.js` 文件里。样式放在 [styles](dist/styles)，页面入口 [index.html](dist/index.html) 只负责页面容器和加载顺序。
 
