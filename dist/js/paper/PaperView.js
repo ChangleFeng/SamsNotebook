@@ -186,6 +186,46 @@ class PaperView {
     };
   }
 
+  static paperBatch({ rows, visible }, chosen) {
+    const s = PaperSelection.current();
+    if (s.chosen || !rows.length) return '';
+    const en = Language.english;
+    const remaining = PaperSelection.remaining(rows, chosen).length;
+    const all = remaining === 0;
+    const pageFull = visible.every((q) => chosen.has(q.id));
+    const count = all ? '' : (s.randomCount ?? Math.min(10, remaining));
+    const locked = PaperSelection.paperRun ? 'disabled' : '';
+    const disabled = all ? 'disabled' : locked;
+    const allText = all
+      ? (en ? 'Deselect all matches' : '取消全选')
+      : (en ? 'Select all matches' : '一键全选');
+    const pageText = pageFull
+      ? (en ? 'Clear this page' : '取消本页全选')
+      : (en ? 'Select this page' : '全选本页');
+    const scope = en
+      ? `All ${rows.length} matching questions across pages`
+      : `所有页中符合筛选条件的 ${rows.length} 道题`;
+    const left = PaperFilters.paperText(remaining);
+    return `<div class="pkBatch" id="pkBatch">
+      <div class="pkBatchSelect">
+        <button type="button" data-act="pkPickAll" class="pkMore" aria-pressed="${all}"
+          title="${scope}" ${locked}>${Dom.icon(all ? 'close' : 'ok', 16)}${allText}</button>
+        ${rows.length > visible.length
+          ? `<button type="button" data-act="pkPickPage" class="pkText" ${locked}>${pageText}</button>`
+          : ''}
+      </div>
+      <div class="pkRandom">
+        <span id="pkAvailable">${en ? left + ' available' : '还可抽 ' + left + ' 道'}</span>
+        <input id="pkRandomCount" type="number" inputmode="numeric" min="1" max="${remaining}"
+          step="1" value="${Dom.escape(count)}" aria-describedby="pkAvailable"
+          aria-label="${en ? 'Number of random questions' : '随机抽题数量'}" ${disabled}>
+        <button type="button" data-act="pkRandom" class="pkMore" ${disabled}>
+          ${Dom.icon('shuffle', 16)}${en ? 'Add random' : '随机抽题'}
+        </button>
+      </div>
+    </div>`;
+  }
+
   static paperResults() {
     const s = PaperSelection.current(),
       { rows, total, at, visible } = PaperView.paperSlice(),
@@ -207,17 +247,7 @@ class PaperView {
         ? Language.english
           ? '<span>Print in this order</span>'
           : '<span>按下方顺序打印</span>'
-        : Dom.button(
-            'pkPickPage',
-            visible.length && visible.every((q) => chosen.has(q.id))
-              ? Language.english
-                ? 'Clear page selection'
-                : '取消本页全选'
-              : Language.english
-                ? 'Select all on page'
-                : '全选本页',
-            'pkText',
-          )) +
+        : '') +
       LongQuestions.longReadFilter(s) +
       '</div><div class="pkToolsEnd">' +
       (s.chosen
@@ -239,6 +269,7 @@ class PaperView {
       '</div></div>';
     return (
       bar +
+      PaperView.paperBatch({ rows, visible }, chosen) +
       (rows.length
         ? '<div class="pkGrid">' +
           visible

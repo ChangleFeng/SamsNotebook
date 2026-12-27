@@ -16,15 +16,8 @@ class PaperActions {
     if (dock) dock.outerHTML = PaperView.paperDock();
     const tab = document.querySelector('.pkTabs [data-act="pkChosen"]');
     if (tab) tab.textContent = (Language.english ? 'Selected ' : '已选 ') + st.ids.length;
-    const allBtn = document.querySelector('[data-act="pkPickPage"]');
-    if (allBtn)
-      allBtn.textContent = Dom.byId('pkResults').querySelector('[data-pick-id]:not(:checked)')
-        ? Language.english
-          ? 'Select all on page'
-          : '全选本页'
-        : Language.english
-          ? 'Clear page selection'
-          : '取消本页全选';
+    const batch = Dom.byId('pkBatch');
+    if (batch) batch.outerHTML = PaperView.paperBatch(PaperView.paperSlice(), new Set(st.ids));
   }
 
   static paperGive(blob, name) {
@@ -207,14 +200,36 @@ class PaperActions {
       );
       return;
     }
-    if (act === 'pkPickPage') {
-      const current = PaperView.paperSlice().visible.map((q) => q.id);
-      if (!current.length) return;
-      if (current.every((k) => s.ids.includes(k)))
-        s.ids = s.ids.filter((k) => !current.includes(k));
-      else s.ids = [...new Set(s.ids.concat(current))];
-      PaperSelection.paperStore();
+    if (act === 'pkPickPage' || act === 'pkPickAll' || act === 'pkRandom') {
+      if (s.chosen) return;
+      const { rows, visible } = PaperView.paperSlice();
+      if (!rows.length) return;
+      if (act === 'pkRandom') {
+        const field = Dom.byId('pkRandomCount');
+        const pool = PaperSelection.remaining(rows);
+        if (!field || !pool.length) return;
+        const n = Number(field.value);
+        if (!DrawPicker.sizeOK(n, pool.length)) {
+          Dom.notify(
+            Language.english
+              ? `Enter a whole number from 1 to ${pool.length}.`
+              : `请输入 1 到 ${pool.length} 之间的整数。`,
+          );
+          field.focus();
+          field.select?.();
+          return;
+        }
+        PaperSelection.addRandom(pool, n);
+        Dom.notify(
+          Language.english
+            ? `Added ${n} random question${n === 1 ? '' : 's'} to your test.`
+            : `已随机追加 ${n} 道题，可在「已选」中查看。`,
+        );
+      } else {
+        PaperSelection.toggleGroup(act === 'pkPickPage' ? visible : rows);
+      }
       PaperView.paperUpdate();
+      document.querySelector('[data-act="' + act + '"]')?.focus({ preventScroll: true });
       return;
     }
     if (act === 'pkClear') {
@@ -320,6 +335,9 @@ class PaperActions {
     });
     document.addEventListener('input', (e) => {
       if (ViewState.page !== 'compose' || ViewState.popup || ViewState.selectedRow) return;
+      if (e.target.id === 'pkRandomCount') {
+        PaperSelection.current().randomCount = e.target.value;
+      }
       if (e.target.id === 'pkName') {
         const st = PaperSelection.current();
         st.name = e.target.value;
@@ -347,6 +365,11 @@ class PaperActions {
         return;
       }
       if (ViewState.popup || ViewState.selectedRow) return;
+      if (e.key === 'Enter' && e.target?.id === 'pkRandomCount') {
+        e.preventDefault();
+        if (!e.repeat) PaperActions.paperAction('pkRandom');
+        return;
+      }
       if (e.key === 'Enter' && e.target?.hasAttribute?.('data-pick-page')) {
         e.preventDefault();
         PaperActions.paperAction('pkPage', Number(e.target.value) - 1);

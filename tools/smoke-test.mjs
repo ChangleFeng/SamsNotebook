@@ -187,8 +187,71 @@ assert.equal(restored.ViewState.page, 'compose');
 assert.deepEqual([...restored.PaperSelection.current().ids], picks);
 assert.equal(restored.PaperSelection.current().name, '复习 Test');
 assert.equal(restored.Levels.grade(restored.Courses.byKey[topic.key]).level, 3);
+
+// 用力学草稿测试跨页选题，统计组卷的已选题目和顺序应保持不变。
+const paper = await load('#mech-paper');
+const draft = paper.PaperSelection.current();
+const act = (name) => paper.Actions.action(name);
+const draw = (count) => {
+  paper.document.getElementById('pkRandomCount').value = String(count);
+  return act('pkRandom');
+};
+const ids = () => [...draft.ids];
+const bank = [...paper.QuestionBank.questions];
+const outside = bank.filter((q) => q.book === 'M').slice(0, 2).map((q) => q.id);
+assert.equal(outside.length, 2);
+const matches = new Set(bank.filter((q) => q.book === 'F').map((q) => q.id));
+const acrossPages = paper.PaperSelection.paperPageSize + 1;
+assert(matches.size > acrossPages + 3);
+for (const pickId of outside) paper.dispatch('change', { dataset: { pickId }, checked: true });
+paper.dispatch('change', { dataset: { pickFilter: 'kind' }, value: 'F' });
+assert.match(paper.page.innerHTML, /data-act="pkPickAll"/);
+assert.match(paper.page.innerHTML, /id="pkRandomCount"/);
+assert.match(paper.page.innerHTML, /data-act="pkRandom"/);
+
+await draw(acrossPages);
+const firstDraw = ids();
+assert.equal(firstDraw.length, outside.length + acrossPages);
+assert.deepEqual(firstDraw.slice(0, outside.length), outside);
+await draw(3);
+const selected = ids();
+assert.deepEqual(selected.slice(0, firstDraw.length), firstDraw);
+assert.equal(selected.length, firstDraw.length + 3);
+assert.equal(new Set(selected).size, selected.length);
+assert(selected.slice(outside.length).every((id) => matches.has(id)));
+assert.deepEqual(JSON.parse(storage.get(paper.PaperSelection.paperKey())).ids, selected);
+
+const remaining = matches.size - (selected.length - outside.length);
+for (const invalid of ['', 0, -1, 1.5, 'abc', remaining + 1]) {
+  await draw(invalid);
+  assert.deepEqual(ids(), selected, '无效抽题数量改变了草稿 ' + invalid);
+}
+await act('pkPickAll');
+assert.deepEqual(ids().slice(0, selected.length), selected);
+assert.equal(ids().length, outside.length + matches.size);
+assert.deepEqual(new Set(ids().slice(outside.length)), matches);
+await act('pkPickAll');
+assert.deepEqual(ids(), outside, '取消全选不应移除范围外的题目');
+
+async function assertBulkBlocked() {
+  await act('pkPickAll');
+  assert.deepEqual(ids(), outside);
+  await draw(1);
+  assert.deepEqual(ids(), outside);
+}
+paper.PaperSelection.paperRun = { key: 'mech' };
+await assertBulkBlocked();
+paper.PaperSelection.paperRun = null;
+await act('pkChosen');
+await assertBulkBlocked();
+await act('pkList');
+paper.dispatch('input', { id: 'pkSearch', value: 'no-matching-question-123456789' });
+await assertBulkBlocked();
+assert.deepEqual(JSON.parse(storage.get(paper.PaperSelection.paperKey())).ids, outside);
+assert.deepEqual(JSON.parse(storage.get(restored.PaperSelection.paperKey())).ids, picks);
+
 console.log(
-  '通过：%d 个脚本，%d 个样式表，%d 门课。语言、自评、抽题、组卷和恢复正常。',
+  '通过：%d 个脚本，%d 个样式表，%d 门课。语言、自评、抽题、组卷、跨页全选、随机选题和恢复正常。',
   scripts.length,
   styles.length,
   Courses.courseIds.length,

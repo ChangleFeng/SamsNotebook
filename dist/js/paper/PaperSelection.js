@@ -40,6 +40,7 @@ class PaperSelection {
         extra: false,
         chosen: false,
         chosenOffset: 0,
+        randomCount: null,
       };
       try {
         const saved = JSON.parse(localStorage.getItem(PaperSelection.paperKey()) || '{}');
@@ -105,6 +106,30 @@ class PaperSelection {
     const chars = Array.from(stem);
     while (new Blob([chars.join('')]).size > 240) chars.pop();
     return chars.join('') + '.pdf';
+  }
+
+  // 选满后只取消本次范围内的题，其余已选题保留原来的顺序。
+  static toggleGroup(rows) {
+    const st = PaperSelection.current();
+    const selected = new Set(st.ids);
+    const remove = rows.every((q) => selected.has(q.id));
+    for (const q of rows) {
+      if (remove) selected.delete(q.id);
+      else selected.add(q.id);
+    }
+    st.ids = [...selected];
+    PaperSelection.paperStore();
+  }
+
+  // 已选题不参与抽取，组卷也不改变刷题历史。
+  static remaining(rows, selected = new Set(PaperSelection.current().ids)) {
+    return rows.filter((q) => !selected.has(q.id));
+  }
+
+  static addRandom(pool, count) {
+    const picked = RandomDraw.shuffled(pool).slice(0, count);
+    PaperSelection.current().ids.push(...picked.map((q) => q.id));
+    PaperSelection.paperStore();
   }
 
   // 再次点击已选题时取消勾选。
