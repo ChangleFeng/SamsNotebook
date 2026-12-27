@@ -1,0 +1,577 @@
+/* 题型切换、实验题、单元筛选和答案面板。 */
+
+.typePills,
+.labSwitch {
+  display: flex;
+  background: #ebf0fa;
+  border-radius: 11px;
+  padding: 4px;
+  gap: 3px;
+}
+.typePills button,
+.labSwitch button {
+  flex: 1;
+  min-width: 0;
+  border-radius: 8px;
+  padding: 8px 5px;
+  line-height: 1.3;
+  color: #50647d;
+  font-size: 13px;
+  font-weight: 600;
+  gap: 7px;
+  white-space: nowrap;
+}
+.typePills button[aria-pressed="true"],
+.labSwitch button[aria-pressed="true"] {
+  color: var(--blue);
+  background: white;
+  box-shadow: 0 2px 6px #20335713;
+}
+.typePills small,
+.labSwitch span {
+  font-size: 11px;
+  font-weight: 540;
+  color: inherit;
+  opacity: 0.85;
+}
+.typePills button:disabled,
+.zUnits button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+.drawModal .typePills,
+.drawModal .qfield {
+  margin-bottom: 12px;
+}
+.drawModal .qgrid {
+  margin-bottom: 0;
+}
+.drawModal .qgrid .qfield {
+  min-width: 0;
+}
+.drawModal .autoCount,
+.zonePicker .qty {
+  align-items: center;
+}
+.homePick .qmore {
+  font-size: 14px;
+}
+
+/* 按单元或题型进入专项练习 */
+.sectionNav {
+  margin: 10px 6px 0;
+  border-top: 1px solid var(--stroke);
+  padding-top: 14px;
+}
+.sectionNav > b {
+  font-size: 12px;
+  color: #697b91;
+  padding: 0 5px;
+}
+.sectionNav > div {
+  display: grid;
+  gap: 3px;
+  margin-top: 7px;
+}
+.sectionNav button {
+  border-radius: 9px;
+  justify-content: flex-start;
+  padding: 10px 7px;
+  font-weight: 580;
+  font-size: 13px;
+  gap: 9px;
+  white-space: nowrap;
+}
+.sectionNav button small {
+  margin-left: auto;
+  color: #7688a4;
+  font-size: 12px;
+}
+.sectionNav button svg {
+  color: var(--blue);
+}
+.sectionNav button:hover,
+.zoneQuestion:hover,
+.zUnits button:not(:disabled):hover {
+  background: #f4f7ff;
+}
+.sectionNav button.active {
+  background: var(--pale);
+  color: var(--blue);
+}
+.sectionNav button.active small {
+  color: var(--blue);
+}
+.zonePanel {
+  padding: 24px;
+}
+.zoneHead {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.zoneHead h2 {
+  font-size: 21px;
+  margin: 0 0 5px;
+  line-height: 1.4;
+}
+.zoneHead p {
+  font-size: 13px;
+  margin: 0;
+  line-height: 1.6;
+  color: #65778f;
+}
+.zoneIcon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  border-radius: 14px;
+  color: var(--blue);
+  background: #edf3ff;
+}
+.labSwitch {
+  max-width: 384px;
+  margin-bottom: 17px;
+}
+@media (min-width: 701px) {
+  .zUnits.zStats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.zUnits {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+.zUnits button {
+  padding: 11px 13px;
+  display: flex;
+  align-items: stretch;
+  flex-direction: column;
+  text-align: left;
+  gap: 5px;
+  background: white;
+  border: 1px solid #dee6f2;
+  border-radius: 11px;
+}
+.zUnits button span {
+  font-size: 12px;
+  color: #617590;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.zUnits button b {
+  font-size: 13px;
+  font-weight: 600;
+}
+.zUnits button[aria-pressed="true"] {
+  background: #f1f5ff;
+  box-shadow: 0 0 0 1px #416fea inset;
+  border-color: #416fea;
+  color: #2454d5;
+}
+.zUnits button[aria-pressed="true"] span {
+  color: inherit;
+}
+.zonePicker .pickBox {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px 16px;
+  padding: 17px 18px;
+}
+.zonePicker .pickBox .pair {
+  grid-column: 1/-1;
+}
+.zonePicker .qty > span {
+  margin-right: 8px;
+}
+.zonePicker .qtyIssue:not(:empty) {
+  order: 3;
+  grid-column: 1/-1;
+  margin: 0;
+}
+.zonePicker .pickActions span:empty,
+.pickActions span:empty {
+  display: none;
+}
+.zoneRoster {
+  margin-top: 21px;
+}
+.zoneRoster h3 {
+  font-size: 15px;
+  margin: 0;
+}
+.zoneRoster > .pair {
+  padding-bottom: 10px;
+}
+.zoneQuestion {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  border-top: 1px solid #ebeff5;
+  padding: 13px 5px;
+  justify-content: flex-start;
+}
+.zNum {
+  font-size: 13px;
+  min-width: 41px;
+  letter-spacing: 0.02em;
+  color: var(--blue);
+  font-weight: 650;
+}
+.zBody {
+  flex: 1;
+  min-width: 0;
+}
+.zBody b {
+  font-size: 13px;
+  display: block;
+  font-weight: 570;
+}
+.zBody small {
+  display: block;
+  margin-top: 4px;
+  color: #637890;
+  line-height: 1.6;
+  font-size: 12px;
+}
+.zRate {
+  font-size: 12px;
+  color: #526880;
+  white-space: nowrap;
+}
+.zoneQuestion svg {
+  color: #7b91ae;
+}
+@media (max-width: 1240px) {
+  .zonePicker .pickBox {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .zonePanel {
+    padding: 18px;
+  }
+  .sectionNav {
+    margin-inline: 0;
+  }
+}
+@media (max-width: 1010px) {
+  .sectionNav {
+    margin: 7px 0 0;
+    padding: 0;
+    border: 0;
+  }
+  .sectionNav > b {
+    display: none;
+  }
+  .sectionNav > div {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .sectionNav button {
+    background: #fff;
+    border: 1px solid var(--stroke);
+    justify-content: center;
+  }
+  .sectionNav button.active {
+    border-color: #a5bbfa;
+  }
+  .sectionNav button small {
+    margin: 0;
+  }
+  .zonePicker .pickBox {
+    display: flex;
+  }
+  .zonePicker .pair {
+    width: 100%;
+  }
+  .zonePicker .pickActions {
+    margin-left: auto;
+  }
+}
+@media (max-width: 700px) {
+  .zoneHead h2 {
+    font-size: 18px;
+  }
+  .zoneHead p {
+    font-size: 12px;
+  }
+  .zonePanel {
+    padding: 15px;
+  }
+  .zUnits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .zUnits button {
+    padding: 8px 11px;
+    gap: 2px;
+  }
+  .zUnits button b {
+    font-size: 12px;
+  }
+  .sectionNav button {
+    font-size: 12px;
+    padding: 9px 4px;
+    gap: 5px;
+  }
+  .sectionNav button svg {
+    display: none;
+  }
+  .zonePicker .pickBox {
+    display: grid;
+    padding: 13px;
+  }
+  .zonePicker .pickActions {
+    margin: 0;
+  }
+  .zoneQuestion {
+    gap: 8px;
+  }
+  .zRate {
+    font-size: 11px;
+  }
+  .zoneHead {
+    gap: 10px;
+  }
+  .zoneRoster > .pair small {
+    font-size: 10px;
+  }
+  .typePills button {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .sectionNav button small {
+    display: none;
+  }
+}
+@media (max-width: 450px) {
+  .typePills {
+    gap: 2px;
+  }
+  .typePills button {
+    padding: 8px 3px;
+    font-size: 11px;
+  }
+  .typePills button small {
+    font-size: 10px;
+  }
+  .zonePicker .qty > span {
+    margin-right: 0;
+  }
+  .sectionNav button {
+    font-size: 11px;
+  }
+  .zoneIcon {
+    display: none;
+  }
+  .zNum {
+    min-width: 36px;
+  }
+  .introtools .homePick .qmore {
+    flex: 1;
+  }
+  .zoneQuestion svg {
+    display: none;
+  }
+}
+
+/* 答案只在当前题目的练习窗口中显示。 */
+
+.paperFoot .answerToggle {
+  flex-shrink: 0;
+  min-height: 37px;
+  padding: 0 14px;
+  border-radius: 9px;
+  color: #05665c;
+  border: 1px solid #9bd6ca;
+  background: #eaf9f5;
+  font-size: 13px;
+  font-weight: 630;
+  white-space: nowrap;
+}
+.paperFoot .answerToggle:hover {
+  background: #daf4eb;
+}
+.paperFoot .answerToggle[aria-expanded="true"] {
+  background: #096c60;
+  color: white;
+  border-color: #096c60;
+}
+.answerPanel[hidden] {
+  display: none;
+}
+.answerPanel {
+  flex: none;
+  overflow-anchor: none;
+  background: white;
+  color: #075e52;
+}
+.answerRow,
+.answerResult {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.answerRow {
+  padding: 11px 16px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  background: #ecf9f5;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.answerChoice .answerRow {
+  padding: 10px 22px;
+  border-bottom: 1px solid #d8eae5;
+}
+.answerResult strong {
+  font-size: 19px;
+  display: inline-grid;
+  place-items: center;
+  min-width: 34px;
+  min-height: 34px;
+  background: #0b7967;
+  color: white;
+  border-radius: 9px;
+  line-height: 1.2;
+  padding: 2px 7px;
+}
+.answerRow .keyLink {
+  font-size: 12px;
+  color: #166659;
+  min-height: 26px;
+  line-height: 1.4;
+}
+.answerLong {
+  margin: 14px 0 0;
+  border: 1px solid #acdbce;
+  border-radius: 11px;
+  overflow: hidden;
+}
+.answerNote,
+.answerText {
+  font-size: 14px;
+  line-height: 1.75;
+  color: #344b5a;
+  padding: 12px 16px;
+}
+.answerNote {
+  font-size: 13px;
+  background: #f7fbfa;
+}
+.answerNote strong {
+  color: #006754;
+}
+.answerText b {
+  color: #08685d;
+  font-size: 13px;
+}
+.answerText p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-top: 6px;
+}
+.solutionPlates {
+  padding: 9px 0;
+  background: white;
+  overflow-x: auto;
+}
+.solutionPlates img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+}
+.solutionPlates img + img {
+  margin-top: 9px;
+}
+.paperFoot,
+.practiceLead,
+.practiceBox .modalhead {
+  flex-shrink: 0;
+}
+@media (max-width: 740px) {
+  .paperFoot {
+    gap: 7px 10px;
+  }
+  .paperFoot .answerToggle {
+    padding: 0 10px;
+    font-size: 12px;
+  }
+  .answerRow,
+  .answerChoice .answerRow {
+    padding: 8px 12px;
+    gap: 5px;
+  }
+  .answerRow .keyLink {
+    font-size: 11px;
+  }
+  .answerResult {
+    font-size: 13px;
+  }
+  .answerResult strong {
+    min-width: 30px;
+    min-height: 30px;
+    font-size: 17px;
+  }
+  .answerNote,
+  .answerText {
+    padding: 10px 12px;
+  }
+  .pActions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+}
+@media (max-width: 580px) {
+  .paperFoot .pActions {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .paperFoot .pn {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .pActions button {
+    flex: 1 0 auto;
+  }
+  .pActions .answerToggle {
+    order: -1;
+  }
+  .practiceBox .paperFoot {
+    gap: 6px;
+  }
+  .pActions button {
+    padding-inline: 6px;
+  }
+  .paperFoot button {
+    min-height: 35px;
+  }
+}
+@media (max-height: 480px) {
+  .practiceBox .practiceLead > b {
+    display: none;
+  }
+  .practiceBox .paperFoot {
+    padding: 5px 8px;
+  }
+  .practiceBox .modalhead {
+    padding-block: 5px;
+  }
+  .practiceBox .practiceLead {
+    padding-bottom: 4px;
+  }
+  .practiceBox .jumps {
+    padding: 2px;
+  }
+  .practiceBox .paperFoot button {
+    min-height: 30px;
+  }
+}

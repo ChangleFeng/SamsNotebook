@@ -1,0 +1,585 @@
+/* 侧栏和知识地图在不同屏幕尺寸下的布局。 */
+
+@media (min-width: 1550px) {
+  .node {
+    padding: 15px 19px;
+    gap: 7px;
+  }
+  .diagram {
+    min-height: 475px;
+  }
+}
+@media (max-width: 1220px) {
+  .barBody nav,
+  .barBody {
+    gap: 18px;
+  }
+  .barActions {
+    gap: 10px;
+  }
+  .findTopic {
+    width: 157px;
+  }
+  .findTopic kbd {
+    display: none;
+  }
+  .railScroll {
+    padding-inline: 11px;
+  }
+  .railTools {
+    margin-inline: -11px;
+    padding-inline: 19px;
+  }
+  .atlasToolbar {
+    padding-inline: 19px;
+  }
+  .atlasActions {
+    gap: 9px;
+  }
+  .toggle button {
+    padding: 0 9px;
+  }
+  .legend {
+    gap: 9px 12px;
+    padding: 14px 18px;
+    font-size: 11.5px;
+  }
+  .legend span {
+    gap: 4px;
+  }
+  .courseFacts span + span {
+    padding-left: 12px;
+    margin-left: 12px;
+  }
+  .cover {
+    padding-inline: 25px;
+  }
+}
+@media (min-width: 1001px) and (max-width: 1120px), (max-width: 925px) {
+  .barBody nav {
+    gap: 15px;
+  }
+  .barBody nav button {
+    gap: 5px;
+    font-size: 13px;
+  }
+  .findTopic {
+    width: 37px;
+    padding: 0;
+    justify-content: center;
+  }
+  .findTopic span,
+  .findTopic kbd {
+    display: none;
+  }
+
+  .legend {
+    font-size: 11px;
+    gap: 10px;
+  }
+  .legend > b {
+    font-size: 12px;
+  }
+  .atlasActions .qentry button {
+    padding-inline: 11px;
+  }
+  .diagram {
+    margin: 0 3%;
+  }
+  .unitIntro h2 {
+    font-size: 18px;
+  }
+  .unitIntro p {
+    font-size: 12px;
+  }
+  .unitIntro em {
+    margin-inline: 5px;
+  }
+}
+@media (min-width: 741px) and (max-height: 840px) {
+  html {
+    --bar: 60px;
+  }
+  .railCaption {
+    margin-block: 16px 7px;
+  }
+  .chooseCourse {
+    margin-top: 10px;
+    padding-block: 9px;
+  }
+  .rail .sectionNav {
+    margin-block: 14px 10px;
+    padding-top: 12px;
+  }
+  .unitlist button,
+  .rail .sectionNav button {
+    padding-block: 7px;
+    min-height: 37px;
+  }
+  .railBottom {
+    padding-block: 14px;
+  }
+  .railTools {
+    padding-block: 14px;
+  }
+  .stage {
+    padding-block: 18px 14px;
+  }
+  .cover {
+    min-height: 128px;
+    padding-block: 18px;
+    margin-bottom: 17px;
+  }
+  .cover h1 {
+    margin-block: 5px 12px;
+  }
+  .atlasToolbar {
+    min-height: 74px;
+    padding-block: 13px;
+  }
+  .diagram {
+    height: clamp(385px, calc(100vh - 410px), 440px);
+  }
+  .node {
+    padding-block: 11px;
+    gap: 4px;
+  }
+  .legend {
+    padding-block: 13px;
+  }
+  .pager {
+    padding-bottom: 12px;
+  }
+}
+
+/* 平板上的抽屉式侧栏 */
+@media (max-width: 1000px) {
+  .studio {
+    display: block;
+  }
+  .rail {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: min(314px, 87vw);
+    z-index: 7;
+    box-shadow: 12px 0 60px #00143729;
+  }
+  .railShown .rail,
+  .railClose,
+  .railOpen {
+    display: inline-flex;
+  }
+  .railShown .railShade {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 6;
+    background: #11254a59;
+    backdrop-filter: blur(2px);
+    width: 100%;
+    height: 100%;
+  }
+  body:has(.railShown) {
+    overflow: hidden;
+  }
+  .railOpen {
+    font-weight: 600;
+    color: #21416a;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .railBrand {
+    padding-inline: 19px;
+  }
+  .barBody,
+  .barBody nav {
+    gap: 16px;
+  }
+  .railScroll {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .railTools button {
+    min-height: 36px;
+  }
+  .rail .sectionNav button span {
+    font-size: 14px;
+  }
+  .rail .sectionNav button,
+  .unitlist button {
+    min-height: 44px;
+  }
+  .rail .sectionNav button svg {
+    display: block;
+  }
+}
+
+/* 手机上的地图和工具栏 */
+@media (max-width: 740px) {
+  html {
+    --gutter: 14px;
+    --bar: auto;
+  }
+  .stage {
+    padding-block: 14px 20px;
+  }
+  .topLine {
+    position: relative;
+  }
+  .railBrand {
+    height: 64px;
+  }
+  .railOpen {
+    height: 40px;
+    font-size: 15px;
+  }
+  .barBody {
+    flex-wrap: wrap;
+    gap: 0;
+    padding-top: 8px;
+  }
+  .barBody nav {
+    order: 3;
+    width: 100%;
+    height: 46px;
+    justify-content: space-between;
+    gap: 0;
+    margin-top: 2px;
+  }
+  .barBody nav button {
+    font-weight: 570;
+    font-size: 13px;
+    gap: 4px;
+  }
+  .findTopic {
+    min-height: 35px;
+  }
+
+  .cover {
+    padding: 18px 17px;
+    min-height: 116px;
+    margin-bottom: 13px;
+    border-radius: 14px;
+  }
+  .atlasPanel {
+    scroll-margin-top: 14px;
+  }
+  .engraving {
+    width: 72%;
+    min-width: 395px;
+    right: -5%;
+    mask-image: linear-gradient(90deg, transparent, #000 44%);
+    opacity: 0.95;
+  }
+  .courseEn {
+    font-size: 10px;
+    letter-spacing: 0.95px;
+    max-width: 62%;
+    text-shadow: 0 1px 3px #001a42;
+  }
+  .courseTitle {
+    font-size: 23px;
+    letter-spacing: -0.4px;
+    gap: 8px;
+    text-shadow: 0 1px 7px #061e58;
+  }
+  .courseTitle svg {
+    width: 21px;
+    height: 21px;
+    padding: 3px;
+  }
+  .cover h1 {
+    margin-block: 6px 14px;
+  }
+  .courseFacts {
+    font-size: 11px;
+    line-height: 1.4;
+    color: #e5efff;
+    text-shadow: 0 1px 3px #08245b;
+  }
+  .courseFacts span {
+    gap: 4px;
+  }
+  .courseFacts span + span {
+    margin-left: 8px;
+    padding-left: 8px;
+  }
+  .courseFacts span + span:before {
+    height: 9px;
+    top: 2px;
+  }
+  .courseFacts b {
+    font-size: 12px;
+  }
+  .atlasToolbar {
+    padding: 15px;
+    gap: 13px;
+    align-items: flex-start;
+  }
+  .unitIntro > div {
+    gap: 8px;
+  }
+  .unitIntro h2 {
+    font-size: 18px;
+    padding-left: 9px;
+    letter-spacing: 0;
+  }
+  .unitIntro h2:before {
+    height: 13px;
+    top: 5px;
+  }
+  .unitIntro p {
+    font-size: 12px;
+  }
+  .atlasActions {
+    width: 100%;
+    gap: 6px;
+  }
+  .atlasActions .qentry {
+    margin-left: auto;
+  }
+  .atlasActions .qentry button,
+  .toggle button {
+    padding: 0 11px;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .atlasActions .qentry button {
+    min-height: 36px;
+  }
+  .focusTool {
+    width: 36px;
+    min-height: 36px;
+  }
+  .atlasActions .toggle:last-of-type {
+    margin-right: auto;
+  }
+  .diagram,
+  .mapFocus .diagram {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: auto;
+    padding: 17px 15px 17px 33px;
+    margin: 0;
+    container-type: normal;
+  }
+  .hub,
+  .branches {
+    display: none;
+  }
+  .diagram:before {
+    content: "";
+    position: absolute;
+    left: 17px;
+    top: 60px;
+    bottom: 60px;
+    border-left: 1.5px solid #a9c1f8;
+  }
+  .slot {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    max-width: none;
+    transform: none;
+  }
+  .slot .port {
+    left: -22px;
+    right: auto;
+    box-shadow: 0 0 0 1px #b3c9fd;
+    width: 10px;
+    height: 10px;
+    z-index: 1;
+  }
+  .node {
+    padding: 11px 14px;
+    border-radius: 11px;
+    gap: 4px;
+    box-shadow: 0 2px 5px #203c7808;
+  }
+  .node strong {
+    font-size: 16px;
+    letter-spacing: 0;
+  }
+  .topicMeta {
+    font-size: 11.5px;
+  }
+  .topicNo {
+    font-size: 12px;
+  }
+  .pager {
+    gap: 6px;
+    padding-inline: 8px;
+  }
+  .pager button {
+    min-width: 0;
+    padding: 6px 9px;
+  }
+  .legend {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: 10px 4px;
+    justify-content: space-between;
+    padding: 14px 15px;
+    font-size: 11px;
+  }
+  .legend > b {
+    grid-column: 1/3;
+    grid-row: 1;
+  }
+  .legend .text {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .legend span {
+    white-space: nowrap;
+  }
+  .legend i {
+    width: 6px;
+    height: 6px;
+  }
+  .under {
+    font-size: 11.5px;
+    gap: 9px;
+  }
+  .under .text {
+    font-size: 11.5px;
+  }
+  .extraBar {
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .extraBar .qentry button {
+    padding-inline: 10px;
+  }
+  .extraBar span {
+    font-size: 12px;
+  }
+  .courseFacts {
+    position: relative;
+  }
+  .extraBar .light {
+    min-height: 34px;
+  }
+  .sheetbody h2 {
+    font-size: 21px;
+  }
+}
+@media (max-width: 500px) {
+  .cover:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(0deg, #0b225adc 4%, transparent 56%);
+  }
+  .engraving {
+    width: 81%;
+    min-width: 401px;
+    right: -17%;
+    mask-image: linear-gradient(90deg, transparent 7%, #000 54%);
+  }
+  .barBody nav svg {
+    display: none;
+  }
+  .rail .sectionNav button {
+    justify-content: flex-start;
+  }
+  .atlasActions .qentry button,
+  .toggle button {
+    padding-inline: 9px;
+  }
+  .node strong {
+    font-size: 15.5px;
+  }
+}
+@media (max-width: 400px) {
+  html {
+    --gutter: 11px;
+  }
+  .atlasToolbar {
+    padding: 13px;
+  }
+  .atlasActions .qentry button,
+  .toggle button {
+    padding-inline: 8px;
+  }
+  .atlasActions .toggle svg {
+    display: none;
+  }
+  .atlasActions .qentry .qstart svg {
+    display: block;
+  }
+  .toggle button {
+    padding-inline: 11px;
+  }
+  .courseFacts span + span {
+    padding-left: 6px;
+    margin-left: 6px;
+  }
+  .courseFacts span {
+    gap: 3px;
+  }
+  .cover {
+    padding-inline: 15px;
+  }
+  .courseFacts {
+    font-size: 10.5px;
+  }
+  .courseFacts b {
+    font-size: 11.5px;
+  }
+  .legend {
+    padding-inline: 12px;
+    font-size: 10.5px;
+  }
+}
+@media (max-width: 362px) {
+  .courseFacts span:nth-child(4):not(:last-child) {
+    display: none;
+  }
+  .legend {
+    grid-template-columns: repeat(2, auto);
+    justify-content: space-around;
+  }
+  .legend > b {
+    grid-column: 1;
+  }
+  .legend .text {
+    grid-column: 2;
+  }
+  .atlasActions .qentry button,
+  .toggle button {
+    padding-inline: 7px;
+    font-size: 11.5px;
+    gap: 4px;
+  }
+  .atlasActions {
+    gap: 4px;
+  }
+  .atlasToolbar {
+    padding-inline: 11px;
+  }
+  .unitIntro p {
+    font-size: 11px;
+  }
+  .engraving {
+    right: -31%;
+  }
+  .courseTitle {
+    font-size: 21px;
+  }
+  .courseEn {
+    font-size: 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

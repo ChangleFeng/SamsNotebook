@@ -1,0 +1,303 @@
+/* 按钮悬停、按下和切换动画。移动色块时保持点击范围不变。 */
+
+html {
+  --lift-ease: cubic-bezier(0.2, 0.78, 0.22, 1);
+  --slide-ease: cubic-bezier(0.2, 0.72, 0.24, 1);
+  --button-feedback:
+    transform 155ms var(--lift-ease), box-shadow 155ms var(--lift-ease),
+    background-color 135ms ease-out, border-color 135ms ease-out, color 135ms ease-out;
+}
+.modal.reframe,
+.sheet.reframe {
+  animation: none;
+}
+button:enabled,
+a.text {
+  transition: var(--button-feedback);
+}
+button:disabled {
+  cursor: default;
+}
+:where(
+  .toggle,
+  .typePills,
+  .labSwitch,
+  .qsources,
+  .unitlist,
+  .sectionNav > div,
+  .pager,
+  .barBody nav
+) {
+  isolation: isolate;
+}
+:is(.toggle, .typePills, .labSwitch, .qsources, .homePick) button {
+  position: relative;
+  isolation: isolate;
+}
+:is(.qty, .jumps, .filter, .zUnits, .coursegrid, .levels, .pager) button,
+button:is(
+  .primary,
+  .light,
+  .chooseCourse,
+  .findTopic,
+  .focusTool,
+  .answerToggle,
+  .wordmark,
+  .square,
+  .text,
+  .railOpen
+) {
+  position: relative;
+}
+
+/* 在新的布局中测量上一个按钮，避免滚动位置和标签长度影响色块的移动。 */
+
+@keyframes inkGlide {
+  from {
+    translate: var(--ink-x) var(--ink-y);
+    scale: var(--ink-w) var(--ink-h);
+  }
+  to {
+    translate: 0 0;
+    scale: 1 1;
+  }
+}
+@keyframes turnQuestion {
+  from {
+    transform: translateX(var(--paper-x));
+    opacity: 0.68;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .paperScroll.goRight {
+    --paper-x: 18px;
+  }
+  .paperScroll.goLeft {
+    --paper-x: -18px;
+  }
+  .paperScroll:is(.goRight, .goLeft) {
+    animation: turnQuestion 180ms var(--slide-ease);
+  }
+
+  /* 色块始终在按钮文字下方。 */
+
+  :is(.unitlist, .sectionNav, .barBody nav, .toggle, .pager, .labSwitch, .typePills, .qsources)
+    button.inkTravel {
+    isolation: auto;
+    transition: none;
+  }
+  :is(.labSwitch, .typePills, .qsources) button.inkTravel:is([aria-pressed="true"], .on) {
+    background: none;
+  }
+  :is(.labSwitch, .typePills, .qsources) button.inkTravel:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--hi);
+    border-radius: inherit;
+  }
+  .barBody nav button.inkTravel:after,
+  :is(.unitlist, .sectionNav, .toggle, .pager, .labSwitch, .typePills, .qsources)
+    button.inkTravel:before {
+    animation: inkGlide 220ms var(--slide-ease);
+  }
+
+  /* 按下效果也支持触屏。保留中心节点的居中位移。 */
+
+  button:enabled:not(.railShade, .hub, .line, .zoneQuestion, .objective):active,
+  a.text:active {
+    transform: scale(0.967);
+    transition-duration: 65ms;
+  }
+  :is(.line, .zoneQuestion, .objective):enabled:active {
+    background: var(--tint);
+  }
+  button.hub:active {
+    transform: translate(-50%, -50%) scale(0.978);
+    transition-duration: 70ms;
+  }
+  .wordmark:active .readerMark {
+    transform: rotate(-5deg);
+  }
+  .pn [data-id="-1"]:enabled:active svg {
+    transform: translateX(-2px);
+  }
+  .pn [data-id="1"]:enabled:active svg {
+    transform: translateX(2px);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* 向下扩展命中范围，防止按钮上浮时鼠标离开原来的下边缘。 */
+
+  button:is(
+      .primary,
+      .light,
+      .chooseCourse,
+      .findTopic,
+      .focusTool,
+      .answerToggle,
+      .square,
+      .wordmark,
+      .text,
+      .railOpen
+    ):enabled:hover:after,
+  button.node:enabled:hover:before,
+  :is(.coursegrid, .filter, .levels, .zUnits, .qty, .jumps, .pager) button:enabled:hover:after {
+    content: "";
+    position: absolute;
+    inset: calc(100% - 1px) 0 auto;
+    height: 5px;
+  }
+  button:is(
+      .primary,
+      .light,
+      .chooseCourse,
+      .findTopic,
+      .focusTool,
+      .answerToggle
+    ):enabled:hover:not(:active),
+  :is(.coursegrid, .levels, .zUnits) button:enabled:hover:not(:active) {
+    transform: translateY(-3px);
+    box-shadow: 2px 4px 0 var(--ink);
+    border-color: var(--ink);
+  }
+  button:is(.primary):enabled:hover:not(:active),
+  button.answerToggle[aria-expanded="true"]:hover:not(:active) {
+    box-shadow: 2px 4px 0 var(--hi);
+  }
+  :is(.filter, .qty, .jumps, .pager) button:enabled:hover:not(:active, .inkTravel) {
+    transform: translateY(-2px);
+    border-color: var(--ink);
+    box-shadow: 1px 2px 0 var(--edge-ink);
+  }
+  :is(.pager, .qty, .jumps) button:enabled:hover:not(.on, .current, [aria-pressed="true"]) {
+    background: var(--tint);
+  }
+  button:is(.square, .text, .railOpen):enabled:hover:not(:active),
+  a.text:hover:not(:active) {
+    transform: translateY(-2px);
+  }
+  button.wordmark:hover:not(:active) {
+    transform: translateY(-2px) rotate(-6deg);
+  }
+  button.node:hover:not(:active) {
+    transform: translateY(-3px) rotate(-0.32deg);
+  }
+  .hub .coreLabel,
+  .courseEmblem,
+  .coursegrid .symbol,
+  .courseTitle svg,
+  .railTitle,
+  .sectionNav button span,
+  .wordmark .readerMark,
+  .homePick svg,
+  .line > svg,
+  .zoneQuestion > svg,
+  .objective > svg,
+  .pn button > svg,
+  .topicMeta svg,
+  [data-act="back"] svg,
+  .railTools button svg,
+  .barBody nav svg {
+    transition: transform 175ms var(--slide-ease);
+  }
+  .hub:hover .coreLabel,
+  .chooseCourse:hover .courseEmblem,
+  .coursegrid button:hover .symbol {
+    transform: rotate(5deg) scale(1.06);
+  }
+
+  .courseTitle:hover svg {
+    transform: translateY(2px);
+  }
+  .railTools button:hover svg,
+  .barBody nav button:hover svg,
+  .homePick button:hover svg {
+    transform: translateY(-2px);
+  }
+
+  /* 翻页箭头朝目标页移动。 */
+
+  button:is(.line, .objective, .zoneQuestion):enabled:hover > svg:last-child,
+  .node:hover .topicMeta svg,
+  .pn [data-id="1"]:enabled:hover svg {
+    transform: translateX(4px);
+  }
+  .pn [data-id="-1"]:enabled:hover svg,
+  [data-act="back"]:enabled:hover svg {
+    transform: translateX(-4px);
+  }
+  .unitlist button:not(.selected):hover .railTitle,
+  .sectionNav button:not(.active):hover span {
+    transform: translateX(3px);
+  }
+
+  /* 悬停颜色比选中颜色浅。 */
+
+  .barBody nav button:not(.active):before,
+  .homePick button:before,
+  :is(.toggle, .labSwitch, .typePills, .qsources) button:not(.on, [aria-pressed="true"]):before,
+  :is(.unitlist, .sectionNav) button:not(.selected, .active):before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 8% 0;
+    background: var(--tint);
+    pointer-events: none;
+    clip-path: var(--mark);
+    transform-origin: left center;
+    transform: scaleX(0) rotate(-1deg);
+    transition: transform 140ms var(--slide-ease);
+  }
+  .barBody nav button:not(.active):before {
+    inset: auto -3px calc(50% - 12px);
+    height: 12px;
+    background: var(--pale);
+  }
+  .homePick button:before {
+    background: var(--paper);
+    inset: 10% 4%;
+  }
+  .homePick .qstart:before {
+    transform-origin: right center;
+  }
+  :is(.toggle, .typePills, .labSwitch, .qsources, .homePick)
+    button:enabled:hover:not(.on, [aria-pressed="true"]),
+  .rail :is(.unitlist, .sectionNav) button:enabled:hover:not(.selected, .active) {
+    background: transparent;
+    color: var(--ink);
+    box-shadow: none;
+  }
+  :is(
+      .barBody nav,
+      .homePick,
+      .toggle,
+      .labSwitch,
+      .typePills,
+      .qsources,
+      .unitlist,
+      .sectionNav
+    )
+    button:enabled:hover:not(.on, .active, .selected, [aria-pressed="true"]):before {
+    transform: scaleX(1) rotate(-1deg);
+    transition-duration: 195ms;
+  }
+  button:is(
+      .primary,
+      .light,
+      .chooseCourse,
+      .focusTool,
+      .findTopic,
+      .answerToggle,
+      .node
+    ):enabled:active,
+  :is(.coursegrid, .qty, .levels, .zUnits, .jumps, .filter) button:enabled:active {
+    box-shadow: 0 1px 0 var(--ink);
+  }
+}

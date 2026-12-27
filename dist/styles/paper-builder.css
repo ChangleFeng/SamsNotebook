@@ -1,0 +1,710 @@
+/* 组卷页的筛选器、缩略图、选题顺序、试卷名称和下载按钮。 */
+
+.pkStudio,
+.pkMethodsModal,
+.pkPreviewModal,
+.pkLaunch {
+  --pk-line: #d9d9d1;
+  --pk-dark: #20201c;
+  --pk-faint: color-mix(in srgb, var(--hi) 15%, white);
+  --pk-radius: 12px 9px 13px 8px / 9px 13px 8px 12px;
+}
+.pkStudio {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: calc(100dvh - 111px);
+  padding-top: 16px;
+  isolation: isolate;
+}
+.pkTop,
+.pkHero,
+.pkTitle,
+.pkTabs,
+.pkFind,
+.pkFind label,
+.pkTools,
+.pkToolsEnd,
+.pkToolsCount,
+.pkPagesNav,
+.pkCardHead,
+.pkCaption > div,
+.pkReorder,
+.pkDock,
+.pkSummary,
+.pkName,
+.pkOrigin,
+.pkInfo,
+.pkControls,
+.pkMethodFind,
+.pkConfirm,
+.pkBottom {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.pkTop,
+.pkTools,
+.pkCaption > div,
+.pkOrigin,
+.pkDock {
+  justify-content: space-between;
+}
+.pkTop,
+.pkInfo {
+  flex-wrap: wrap;
+}
+.pkHero {
+  gap: 24px;
+}
+.pkTitle {
+  gap: 13px;
+}
+.pkTitle h2 {
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  background: linear-gradient(transparent 58%, var(--hi) 58% 94%, transparent 94%);
+  padding-inline: 2px;
+  white-space: nowrap;
+}
+.pkTitle > span {
+  color: var(--sub);
+  font-size: 14px;
+  font-weight: 600;
+}
+.pkTabs {
+  gap: 1px;
+  padding: 3px;
+  border-radius: 10px;
+  background: #f0f0eb;
+  flex-shrink: 0;
+}
+.pkTabs button {
+  min-height: 31px;
+  padding: 0 13px;
+  font-size: 13px;
+  border-radius: 7px;
+  color: #5f6057;
+  white-space: nowrap;
+}
+.pkTabs .on {
+  background: #fff;
+  box-shadow: 0 1px 3px #191a1720;
+  color: var(--ink);
+  font-weight: 680;
+}
+.pkFind {
+  gap: 10px;
+}
+.pkFind label,
+.pkMethodFind,
+.pkName {
+  gap: 7px;
+  background: white;
+  border: 1px solid #cdcec5;
+  padding: 0 11px;
+  height: 39px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--sub);
+}
+.pkFind label {
+  width: clamp(160px, 18vw, 300px);
+}
+.pkFind input,
+.pkName input,
+.pkMethodFind input {
+  border: 0;
+  outline: none;
+  width: 100%;
+  min-width: 0;
+  color: var(--ink);
+  font: inherit;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.pkFind label:focus-within,
+.pkName:focus-within,
+.pkMethodFind:focus-within,
+.pkField select:focus-visible,
+.pkCheck:has(input:focus-visible) span {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.pkLaunch,
+.pkMore,
+.pkSquare,
+.pkAdd,
+.pkExport,
+.pkZoomBtn {
+  color: var(--ink);
+  background: white;
+  border: 1.4px solid var(--pk-dark);
+  border-radius: var(--pk-radius);
+  font-size: 13px;
+  font-weight: 650;
+  min-height: 37px;
+  padding: 0 13px;
+  box-shadow: 1.5px 2px 0 var(--pk-dark);
+  white-space: nowrap;
+}
+.pkLaunch,
+.pkMore[aria-expanded="true"],
+.pkAdd,
+.pkExport {
+  background: var(--hi);
+}
+.pkText {
+  color: #53554f;
+  font-size: 13px;
+  min-height: 32px;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+}
+.pkText:hover {
+  color: #111;
+  text-decoration: underline;
+  text-decoration-color: var(--hi);
+  text-decoration-thickness: 3px;
+}
+.pkFilters {
+  display: grid;
+  grid-template-columns: 1.05fr 1.3fr 1.33fr 1fr 0.83fr;
+  gap: 12px;
+  padding: 19px 0 16px;
+  border-bottom: 1px solid var(--pk-line);
+}
+.pkField {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 620;
+  color: #53554f;
+}
+.pkField select,
+.pkMethod {
+  height: 38px;
+  border-radius: 8px;
+  border: 1px solid #cdcec5;
+  color: var(--ink);
+  padding: 0 10px;
+  background-color: white;
+  max-width: 100%;
+  width: 100%;
+  min-width: 0;
+  outline: none;
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 480;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.pkField select:hover,
+.pkMethod:hover,
+.pkName:hover,
+.pkFind label:hover {
+  border-color: #6e7068;
+}
+.pkMethod {
+  justify-content: space-between;
+  text-align: left;
+}
+.pkMethod > span,
+.pkCaption small,
+.pkOrigin span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pkField select:has(option:checked:not([value=""])),
+.pkMethod.pkSet {
+  border-color: #696a62;
+  background-color: var(--pk-faint);
+}
+.pkF-sort select {
+  border: 0 !important;
+  background-color: transparent !important;
+  color: var(--sub);
+  font-size: 13px;
+  height: 32px;
+  min-width: 105px;
+}
+.pkTools {
+  padding: 13px 0;
+  gap: 8px;
+}
+.pkToolsCount b {
+  font-size: 14px;
+  white-space: nowrap;
+}
+.pkToolsCount > span {
+  font-size: 12px;
+  color: var(--sub);
+}
+.pkToolsCount .pkText {
+  border-left: 1px solid #d5d6cf;
+  min-height: auto;
+  padding-left: 13px;
+}
+.pkPagesNav {
+  gap: 9px;
+  white-space: nowrap;
+  color: var(--sub);
+  font-size: 13px;
+}
+.pkPagesNav input {
+  max-width: 46px;
+  width: 3.1em;
+  height: 28px;
+  padding: 0 2px;
+  border: 1px solid var(--pk-line);
+  border-radius: 6px;
+  text-align: center;
+  appearance: textfield;
+  -moz-appearance: textfield;
+  font-weight: 650;
+}
+.pkPagesNav input::-webkit-inner-spin-button,
+.pkPagesNav input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+}
+.pkSquare {
+  height: 32px;
+  width: 32px;
+  min-height: 32px;
+  padding: 0;
+  border-color: #bbbcb4;
+  box-shadow: 0 1px 1px #20201b0d;
+  border-radius: 8px;
+}
+.pkBottom {
+  padding-top: 18px;
+  justify-content: center;
+}
+#pkResults {
+  flex: 1;
+  padding-bottom: 23px;
+}
+
+/* 题目缩略图、勾选框和顺序调整 */
+.pkGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(298px, 100%), 1fr));
+  gap: 17px 16px;
+}
+.pkCard {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1.3px solid #c4c5bd;
+  border-radius: var(--pk-radius);
+  background: white;
+  transition:
+    box-shadow 0.15s,
+    border-color 0.15s;
+}
+.pkCard.picked {
+  border-color: var(--ink);
+  box-shadow:
+    2px 2px 0 var(--ink),
+    inset 0 0 0 0.5px var(--ink);
+}
+.pkCardHead {
+  padding: 8px 12px;
+  gap: 9px;
+  font-size: 12px;
+  color: #50544c;
+  min-height: 46px;
+  border-bottom: 1px solid #efefeb;
+}
+.pkCardHead > b {
+  font: 700 14px var(--mono, monospace);
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+.pkCardHead .pkIndex {
+  display: inline-grid;
+  place-items: center;
+  min-width: 21px;
+  height: 21px;
+  background: #20201c;
+  color: white;
+  border-radius: 5px;
+}
+.pkLevel {
+  border-left: 1px solid #d6d6ce;
+  padding-left: 9px;
+  white-space: nowrap;
+}
+.picked .pkCardHead {
+  background: var(--pk-faint);
+}
+.pkCheck {
+  display: grid;
+  position: relative;
+  place-items: center;
+  margin-left: auto;
+  width: 32px;
+  height: 30px;
+  cursor: pointer;
+}
+.pkCheck input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+.pkCheck span {
+  height: 22px;
+  width: 22px;
+  border: 1.5px solid #868879;
+  border-radius: 6px;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  color: transparent;
+}
+.pkCheck input:checked + span {
+  color: var(--ink);
+  background: var(--hi);
+  border-color: var(--ink);
+  box-shadow: 1px 1px 0 #24251e;
+}
+.pkCheck svg {
+  stroke-width: 3;
+}
+.pkCheck:hover span {
+  border-color: var(--ink);
+}
+.pkThumb {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: clamp(145px, 12.5vw, 201px);
+  padding: 10px 12px;
+  overflow: hidden;
+  cursor: zoom-in;
+  background: white;
+  flex: none;
+  outline-offset: -4px !important;
+}
+.pkThumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  transition: transform 0.18s ease;
+}
+.pkPages,
+.pkMagnify {
+  position: absolute;
+  bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 1px solid #e0e0d9;
+  border-radius: 7px;
+  background: #fffffff5;
+  box-shadow: 0 2px 4px #14181212;
+}
+.pkPages {
+  left: 10px;
+  font-size: 11px;
+  padding: 3px 6px;
+}
+.pkMagnify {
+  right: 10px;
+  height: 28px;
+  width: 28px;
+  opacity: 0;
+  transform: translateY(3px);
+  transition:
+    opacity 0.16s,
+    transform 0.16s;
+}
+.pkCaption {
+  padding: 10px 13px 12px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 5px;
+  border-top: 1px dashed #deded7;
+}
+.pkCaption strong {
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 630;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.pkCaption > div {
+  gap: 8px;
+}
+.pkCaption small,
+.pkCaption em {
+  color: #63665e;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+.pkCaption em {
+  white-space: nowrap;
+  font-style: normal;
+  flex-shrink: 0;
+  font-weight: 600;
+}
+.pkReorder {
+  border-top: 1px solid var(--pk-line);
+  justify-content: space-between;
+  gap: 7px;
+  padding: 3px 12px;
+}
+.pkReorder button {
+  color: var(--sub);
+  font-size: 13px;
+  min-height: 34px;
+}
+.pkNoImage,
+.pkEmpty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+}
+.pkNoImage {
+  font-size: 14px;
+}
+.pkNoImage small,
+.pkFailed {
+  color: var(--sub);
+  font-size: 12px;
+}
+.pkEmpty {
+  padding: 74px 0 90px;
+  gap: 15px;
+  color: var(--sub);
+}
+
+/* 底部工具栏、试卷名称和 PDF 导出 */
+.pkDock {
+  position: sticky;
+  bottom: 10px;
+  z-index: 2;
+  padding: 13px 16px;
+  gap: 20px;
+  border: 1.5px solid #25251e;
+  border-radius: var(--pk-radius);
+  background: white;
+  box-shadow:
+    2px 3px 0 #24251e,
+    0 -4px 25px #1f211716;
+  margin: 0 2px 8px 0;
+}
+.pkCountBtn {
+  gap: 10px;
+  min-height: 41px;
+  white-space: nowrap;
+}
+.pkCountBtn span {
+  display: grid;
+  text-align: left;
+  gap: 1px;
+}
+.pkCountBtn b {
+  font-size: 15px;
+  line-height: 1.4;
+  text-decoration: underline;
+  text-decoration-color: var(--hi);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 1px;
+}
+.pkCountBtn small {
+  font-size: 11.5px;
+  color: var(--sub);
+}
+.pkName {
+  flex: 1;
+  max-width: 470px;
+  margin-left: auto;
+}
+.pkName > span,
+.pkName i {
+  flex-shrink: 0;
+  font-style: normal;
+  font-size: 12px;
+}
+.pkName > span {
+  padding-right: 10px;
+  border-right: 1px solid var(--pk-line);
+}
+.pkExport {
+  font-size: 14px;
+  min-height: 41px;
+  padding: 0 19px;
+}
+.pkExport:disabled,
+.pkSquare:disabled {
+  opacity: 0.54;
+  cursor: default;
+  box-shadow: none;
+}
+
+/* 解题方法选择 */
+.pkConfirm {
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+.pkMethodsModal.modal,
+.pkPreviewModal.modal {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  max-height: 92dvh;
+  width: min(550px, 100%);
+}
+.pkMethodsModal .modalhead,
+.pkPreviewModal .modalhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  padding: 14px 19px 11px;
+  gap: 16px;
+  margin: 0;
+  border-bottom: 1px solid #ebebe6;
+}
+.pkMethodsModal .modalhead h2,
+.pkPreviewModal .modalhead h2 {
+  font-size: 19px;
+  color: var(--ink);
+}
+.pkMethodFind {
+  margin: 12px 18px 8px;
+  flex-shrink: 0;
+}
+.pkMethodList {
+  height: min(56dvh, 535px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 12px 12px;
+}
+.pkMethodList button {
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 9px;
+  min-height: 40px;
+  width: 100%;
+  font-size: 14px;
+  text-align: left;
+  border-bottom: 1px solid #efefe9;
+}
+.pkMethodList b {
+  flex-shrink: 0;
+  color: var(--sub);
+  font-size: 12px;
+  font-weight: 500;
+}
+.pkMethodList p {
+  padding: 15px;
+  color: var(--sub);
+}
+.pkMethodList button:is(:hover, .pkCurrent) {
+  background: var(--pk-faint);
+}
+
+/* 大图预览和翻页按钮 */
+.pkPreviewModal.modal {
+  width: min(1050px, 100%);
+  max-height: 94vh;
+  max-height: 94dvh;
+}
+.pkInfo {
+  padding: 11px 20px;
+  gap: 5px 12px;
+  font-size: 13px;
+  color: var(--sub);
+  flex-shrink: 0;
+}
+.pkInfo strong {
+  color: var(--ink);
+  font-weight: 580;
+}
+.pkFull,
+.pkRef {
+  background: #fafaf7;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 13px;
+  max-height: 64dvh;
+}
+.pkFull > button {
+  cursor: zoom-in;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 7px;
+  background: white;
+  padding: 14px;
+  border-radius: 9px;
+  outline-offset: -3px;
+}
+.pkFull img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.pkFull.enlarged > button {
+  cursor: zoom-out;
+  width: max(150%, 960px);
+}
+.pkRef {
+  padding: 25px 20px;
+  min-height: 140px;
+}
+.pkOrigin {
+  padding: 10px 19px;
+  font-size: 12px;
+  color: var(--sub);
+  flex-shrink: 0;
+}
+.pkOrigin a {
+  font-size: 12px;
+  white-space: nowrap;
+}
+.pkControls {
+  flex-shrink: 0;
+  padding: 12px 19px 16px;
+  border-top: 1px solid var(--pk-line);
+  gap: 10px;
+}
+.pkControls .pkAdd {
+  margin-left: auto;
+}
+.pkControls .pkZoomBtn {
+  min-height: 32px;
+  border-color: #bbbcb4;
+  box-shadow: none;
+}
+.pkControls .pkAdd[aria-pressed="true"] {
+  background: var(--pk-dark);
+  color: white;
+}

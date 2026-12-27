@@ -1,0 +1,702 @@
+/* 抽题、题量选择、题号跳转和原题阅读。 */
+
+.qentry,
+.qinline,
+.qsummary,
+.qlook,
+.qagain,
+.qfound,
+.qlinks,
+.qsources,
+.qtags {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.qentry {
+  gap: 0;
+  border-radius: 10px;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: linear-gradient(120deg, #406fff, #305be3);
+  box-shadow: 0 3px 6px #2456d91c;
+  color: white;
+}
+.qentry button {
+  min-height: 41px;
+  font-weight: 570;
+  white-space: nowrap;
+  gap: 7px;
+  padding: 0 13px;
+  font-size: 14px;
+}
+.qentry .qmore {
+  padding: 0 12px;
+  border-left: 1px solid #ffffff56;
+  font-size: 13px;
+  background: #203ca115;
+}
+.qentry button:focus-visible {
+  outline-color: white;
+  outline-offset: -3px;
+}
+.qentry button:hover {
+  background: #113ab848;
+}
+.qinline,
+.qsummary,
+.qagain,
+.qfound {
+  justify-content: space-between;
+}
+.qinline {
+  margin-top: 17px;
+  border: 1px solid #dce5f5;
+  border-radius: 12px;
+  padding: 13px;
+  flex-wrap: wrap;
+}
+.qinline strong {
+  font-size: 14px;
+}
+.qinline small,
+.qsummary small,
+.qfound small,
+.qsource {
+  display: block;
+  margin-top: 4px;
+}
+.qinline .qentry button {
+  font-size: 13px;
+  min-height: 37px;
+}
+.qinline + .insight {
+  margin-top: 13px;
+}
+.modal.drawModal {
+  width: min(530px, 100%);
+}
+.drawModal .modalhead {
+  margin-bottom: 12px;
+}
+.drawModal .qsub {
+  font-size: 13px;
+  margin: 0 0 15px;
+}
+.qsources {
+  background: #f1f4fa;
+  gap: 0;
+  border-radius: 10px;
+  padding: 4px;
+  margin: 0 0 15px;
+}
+.qsources button {
+  border-radius: 7px;
+  flex: 1;
+  padding: 8px 0;
+  font-size: 13px;
+  color: #5a6980;
+}
+.qsources button.on {
+  color: var(--blue);
+  background: white;
+  font-weight: 650;
+  box-shadow: 0 1px 6px #1542a61a;
+}
+.qgrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  margin-bottom: 13px;
+}
+.qfield {
+  display: block;
+}
+.qfield span {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 580;
+  color: #596982;
+}
+.qfield select {
+  display: block;
+  appearance: none;
+  width: 100%;
+  padding: 9px 27px 9px 11px;
+  background: white url("./icons/select-arrow.svg") no-repeat right 10px center;
+  border: 1px solid #dbe2ee;
+  border-radius: 9px;
+  font: inherit;
+  color: #24354b;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.qfield select:focus {
+  outline: 2px solid #91adff;
+}
+.qsummary,
+.qcard {
+  background: #f1f5ff;
+  border-radius: 13px;
+  padding: 16px;
+  margin: 17px 0;
+}
+.qsummary b {
+  color: #274fba;
+}
+.qsummary .primary {
+  font-size: 13px;
+  padding-inline: 12px;
+}
+.qlook {
+  margin: 3px 0 6px;
+}
+.qlook input {
+  min-width: 0;
+  padding: 8px 10px;
+}
+.qfound {
+  padding: 12px;
+  background: #eff8f6;
+  color: #236f65;
+  border-radius: 11px;
+  margin-top: 12px;
+  gap: 12px;
+}
+.qfound .primary,
+.qfound .light {
+  min-height: 34px;
+  font-size: 13px;
+  padding: 0 11px;
+}
+.qtags span {
+  font-size: 12px;
+  color: #53637c;
+}
+.qsource {
+  overflow-wrap: anywhere;
+  color: #465e80;
+}
+.qlinks {
+  margin-top: 13px;
+  gap: 18px;
+}
+.qcard h3 {
+  font-size: 18px;
+  margin: 12px 0 4px;
+}
+.qdetails {
+  font-size: 13px;
+  margin: 17px 0 0;
+  color: var(--sub);
+}
+.qdetails summary {
+  cursor: pointer;
+}
+.qdetails textarea {
+  margin-top: 12px;
+  font-size: 13px;
+}
+.qagain {
+  margin-top: 17px;
+  border-top: 1px solid var(--stroke);
+  padding-top: 17px;
+}
+.drawModal .qcaption {
+  font-size: 12px;
+  margin-top: 15px;
+}
+.qagain .light {
+  font-size: 13px;
+}
+.drawModal .actions {
+  margin-top: 16px;
+}
+@media (max-width: 1110px) {
+  .introtools {
+    gap: 7px;
+  }
+  .introtools .search {
+    min-width: 0;
+  }
+  .introtools kbd {
+    display: none;
+  }
+  .introtools .light {
+    padding: 0 10px;
+  }
+  .introtools .qentry button {
+    padding: 0 9px;
+  }
+}
+@media (max-width: 940px) {
+  .introtools .search {
+    font-size: 0;
+    gap: 0;
+  }
+  .introtools .search svg {
+    width: 19px;
+  }
+  .qentry .qmore {
+    font-size: 12px;
+  }
+  .introtools .qentry button {
+    font-size: 13px;
+  }
+  .introtools .light {
+    font-size: 13px;
+  }
+}
+@media (max-width: 740px) {
+  .introtools .search {
+    flex: 0 0 auto;
+  }
+  .introtools .qentry {
+    flex: 1;
+    max-width: 240px;
+    margin-left: auto;
+  }
+  .qstart {
+    flex: 1;
+  }
+  .introtools .qentry button {
+    min-height: 38px;
+  }
+  .qgrid {
+    gap: 10px;
+  }
+  .qfield select {
+    padding-left: 8px;
+    font-size: 12px;
+  }
+  .qinline {
+    padding: 12px 10px;
+  }
+  .qinline .qentry button {
+    padding-inline: 9px;
+  }
+  .qsummary {
+    padding: 11px;
+    flex-wrap: wrap;
+  }
+  .qsummary b {
+    font-size: 13px;
+  }
+  .qsummary small {
+    font-size: 11px;
+  }
+  .qfound {
+    flex-wrap: wrap;
+  }
+  .qlook .light {
+    padding: 0 9px;
+  }
+  .qlook input {
+    font-size: 13px;
+  }
+}
+@media (max-width: 425px) {
+  .introtools .qentry button {
+    font-size: 12px;
+    padding: 0 8px;
+    gap: 5px;
+  }
+  .qentry .qstart svg:last-child {
+    display: none;
+  }
+  .qinline .qentry button {
+    font-size: 12px;
+  }
+  .introtools .light svg {
+    display: none;
+  }
+  .introtools .light {
+    font-size: 12px;
+  }
+  .qsummary .primary {
+    flex-grow: 1;
+  }
+  .qinline .qentry {
+    flex-grow: 1;
+  }
+  .qagain {
+    flex-wrap: wrap;
+  }
+}
+
+/* 题号搜索与抽题数量 */
+.qlist {
+  margin-top: 10px;
+}
+.qmatch {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 0;
+  border-top: 1px solid var(--stroke);
+}
+.qmatch > div {
+  flex: 1;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.qmatch strong {
+  font-size: 13px;
+}
+.qmatch small {
+  display: block;
+  line-height: 1.5;
+  margin-top: 4px;
+}
+.qmatch .light {
+  min-height: 32px;
+  font-size: 12px;
+  padding: 0 10px;
+}
+.qmatch a {
+  white-space: nowrap;
+}
+.qmatch .text {
+  font-size: 12px;
+}
+@media (max-width: 480px) {
+  .qmatch {
+    gap: 9px;
+  }
+  .qmatch small {
+    font-size: 11px;
+  }
+  .qmatch .light {
+    padding: 0 7px;
+  }
+}
+.qinline .qnotice {
+  display: block;
+  width: 100%;
+  margin: 0;
+  font-size: 11px;
+  color: #65758d;
+}
+.qinline {
+  gap: 8px;
+}
+.qgrid select option {
+  font-family: inherit;
+}
+#copyState {
+  color: #2b4b89;
+}
+.pickBox {
+  display: grid;
+  gap: 12px;
+  background: linear-gradient(108deg, #f5f8ff, #fcfdff);
+  border: 1px solid #dbe5fc;
+  padding: 16px;
+}
+.pickBox .pair {
+  margin: 0;
+}
+.pickBox .pair small {
+  font-size: 12px;
+}
+.pickActions,
+.pActions,
+.pn,
+.paperFoot,
+.qty,
+.paperLabel,
+.jumps,
+.goIndex {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.pickActions {
+  flex-wrap: wrap;
+}
+.pickActions .primary {
+  min-height: 36px;
+  font-size: 13px;
+}
+.qty {
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.qty > span {
+  font-size: 12px;
+  color: #586985;
+  margin-right: auto;
+  white-space: nowrap;
+}
+.qty button,
+.jumps button {
+  border: 1px solid #dce4f1;
+  border-radius: 8px;
+  min-width: 33px;
+  height: 33px;
+  color: #405371;
+  background: white;
+  padding: 0 8px;
+  font-size: 13px;
+  font-weight: 530;
+}
+.qty button[aria-pressed="true"],
+.jumps button.current {
+  background: #315ee5;
+  color: white;
+  border-color: #315ee5;
+}
+.qty label,
+.goIndex {
+  font-size: 12px;
+  color: #5b6b81;
+  white-space: nowrap;
+}
+.qty input,
+.goIndex input {
+  width: 67px;
+  height: 33px;
+  padding: 0 3px 0 7px;
+  font-size: 13px;
+  background: white;
+  color: #24354b;
+  border: 1px solid #d9e3f3;
+  border-radius: 8px;
+}
+.qty label input:focus,
+.goIndex input:focus {
+  outline: 2px solid #91adff;
+}
+.qtyIssue {
+  font-size: 12px;
+  color: #a54a19;
+  margin-top: 6px;
+}
+.qtyIssue:empty {
+  display: none;
+}
+.qty button:disabled,
+.qsummary button:disabled,
+.paperFoot button:disabled,
+.pickBox button:disabled {
+  opacity: 0.42;
+  cursor: default;
+  filter: none;
+}
+.drawModal .chooseHead {
+  margin: 14px 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.chooseHead button {
+  flex-shrink: 0;
+}
+.drawModal .qfield + .qgrid {
+  margin-top: 12px;
+}
+.qsummary small {
+  display: block;
+  margin-top: 5px;
+}
+.numFinder {
+  font-size: 13px;
+  color: #566887;
+}
+.numFinder summary,
+.paperExtra summary {
+  cursor: pointer;
+}
+.numFinder .qlook {
+  margin-top: 12px;
+}
+
+/* 原题阅读和翻页 */
+.center {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+.modal.practiceBox {
+  width: min(890px, 100%);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  max-height: min(94dvh, 1200px);
+  overflow: hidden;
+  border-radius: 18px;
+}
+.practiceBox .modalhead {
+  margin: 0;
+  padding: 15px 22px 5px;
+}
+.practiceBox .modalhead h2 {
+  font-size: 19px;
+}
+.practiceLead {
+  min-width: 0;
+  padding: 0 22px 13px;
+}
+.practiceLead > b {
+  display: block;
+  line-height: 1.45;
+  font-size: 13px;
+  color: #546984;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.jumps {
+  overflow-x: auto;
+  padding: 9px 2px 2px;
+  gap: 6px;
+  scrollbar-width: thin;
+}
+.jumps button {
+  min-width: 32px;
+  flex-shrink: 0;
+  height: 30px;
+  font-size: 12px;
+}
+.goIndex {
+  margin-top: 8px;
+}
+.paperScroll {
+  overflow: auto;
+  background: #f0f4fa;
+  padding: 13px 22px;
+  min-height: 0;
+  border-block: 1px solid #e0e7f2;
+  overscroll-behavior: contain;
+}
+.paperLabel {
+  gap: 7px 14px;
+  color: #596d85;
+  flex-wrap: wrap;
+  font-size: 12px;
+  margin-bottom: 11px;
+}
+.paperLabel b {
+  color: #2853cd;
+  font-weight: 680;
+}
+.paperImages {
+  border: 1px solid #e2e9f3;
+  box-shadow: 0 2px 5px #233d6510;
+  border-radius: 11px;
+  background: white;
+  padding-block: 14px;
+  overflow: hidden;
+}
+.paperImages img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+.paperImages img + img {
+  margin-top: 9px;
+}
+.paperExtra,
+.sourceJump {
+  line-height: 1.65;
+  font-size: 12px;
+  margin-top: 10px;
+  color: #5c6f89;
+}
+.paperExtra div {
+  color: #253c62;
+  font-size: 13px;
+  font-weight: 580;
+}
+.sourceJump .text {
+  font-size: 12px;
+}
+.sourceJump small {
+  display: block;
+}
+.paperFoot {
+  justify-content: space-between;
+  gap: 8px 20px;
+  flex-wrap: wrap;
+  padding: 13px 22px;
+}
+.paperFoot .primary,
+.paperFoot .light {
+  min-height: 37px;
+  font-size: 13px;
+}
+.pActions {
+  margin-left: auto;
+}
+@media (max-width: 580px) {
+  .modal.practiceBox {
+    max-height: 96dvh;
+  }
+  .practiceBox .modalhead {
+    padding: 10px 13px 4px;
+  }
+  .practiceLead {
+    padding: 0 13px 8px;
+  }
+  .paperScroll {
+    padding: 10px 6px;
+  }
+  .paperFoot {
+    padding: 10px;
+  }
+  .paperImages {
+    padding-block: 9px;
+  }
+  .paperLabel {
+    padding: 0 6px;
+    font-size: 11px;
+    gap: 3px 9px;
+  }
+  .paperFoot button {
+    padding: 0 9px;
+  }
+  .paperFoot .light,
+  .paperFoot .primary {
+    font-size: 12px;
+  }
+  .pActions,
+  .pn {
+    gap: 5px;
+  }
+  .pActions svg {
+    display: none;
+  }
+  .paperFoot {
+    gap: 6px;
+  }
+  .sourceJump,
+  .paperExtra {
+    padding-inline: 6px;
+  }
+  .pickBox {
+    padding: 12px;
+  }
+  .qty button {
+    min-width: 30px;
+    padding: 0 5px;
+  }
+  .qty input {
+    width: 52px;
+  }
+}
+@media (max-width: 395px) {
+  .qty > span {
+    width: 100%;
+  }
+  .qty {
+    gap: 6px;
+  }
+  .qty input {
+    width: 65px;
+  }
+  .pickActions .text {
+    font-size: 12px;
+  }
+}

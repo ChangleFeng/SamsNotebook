@@ -1,0 +1,636 @@
+/* 学案 PDF 的页码跳转、复习计划、自测反馈和选择题解析。 */
+
+.insight .pdf {
+  display: block;
+}
+.guideRow,
+.guidePages {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.guideRow {
+  justify-content: space-between;
+}
+.guideTitle,
+.guideSave,
+.guidePage {
+  color: var(--ink);
+  gap: 5px;
+}
+.guideTitle {
+  font-weight: 650;
+  min-height: 30px;
+}
+.guideTitle > svg:last-child {
+  height: 14px;
+  width: 14px;
+}
+.guideSave {
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--accent-ink);
+  min-height: 32px;
+}
+.guidePages {
+  margin-top: 6px;
+}
+.guidePage {
+  border: 1.25px solid var(--ink);
+  min-height: 36px;
+  padding: 6px 11px;
+  border-radius: 7px 10px 7px 8px / 9px 7px 8px 6px;
+  background: var(--paper);
+  box-shadow: 1.5px 2px 0 var(--ink);
+  transition: var(--button-feedback);
+}
+.guidePage:first-child {
+  background: var(--hi);
+}
+.guidePage:hover,
+.guidePage:focus-visible {
+  background: var(--tint);
+  text-decoration: none;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .guidePage:hover {
+    transform: translateY(-2px);
+    box-shadow: 2px 3px 0 var(--ink);
+  }
+  .guidePage svg {
+    transition: transform 145ms var(--slide-ease);
+  }
+  .guidePage:hover svg {
+    transform: translate(1px, -1px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .guidePage:active {
+    transform: scale(0.97);
+    box-shadow: 0 1px 0 var(--ink);
+    transition-duration: 65ms;
+  }
+}
+@media (max-width: 480px) {
+  .guidePage {
+    min-height: 40px;
+    padding-inline: 9px;
+  }
+  .guideTitle,
+  .guideSave {
+    min-height: 36px;
+  }
+}
+@media (max-width: 480px) {
+  .guidePages:has(> :nth-child(4)) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* BC only 标签使用课程主题色。 */
+
+.bcBadge {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  flex: none;
+  white-space: nowrap;
+  padding: 2px 6px;
+  border: 1px solid #b86291;
+  border-radius: 5px 7px 5px 6px;
+  background: #ffe0ef;
+  color: #712047;
+  font: 680 12px/1.25 var(--sans, system-ui);
+  letter-spacing: 0;
+}
+.topicHead .bcBadge {
+  margin-inline: 12px auto;
+}
+.railTitle .bcBadge {
+  display: flex;
+  width: max-content;
+  margin-top: 4px;
+}
+.unitIntro .bcBadge,
+.linebody .bcBadge,
+.sheetbody .eyebrow .bcBadge,
+.objective .bcBadge {
+  margin-left: 8px;
+}
+.sheetbody .eyebrow .bcBadge {
+  vertical-align: baseline;
+}
+html[data-course="bc"] .topicHead {
+  flex-wrap: wrap;
+  row-gap: 3px;
+}
+html[data-course="bc"] .topicMeta em {
+  margin-inline: 4px;
+}
+@container (max-width:700px) {
+  html[data-course="bc"] .topicHead .bcBadge {
+    margin-left: 9px;
+    padding-inline: 4px;
+  }
+  html[data-course="bc"] .topicMeta em {
+    margin-inline: 3px;
+  }
+}
+
+/* 每日复习计划和自测 */
+
+.learnToday,
+.learnBar button,
+.learnLimit button,
+.learnMark button,
+.learnLink {
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+}
+.learnToday {
+  flex: none;
+  gap: 6px;
+  min-height: 38px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 630;
+  white-space: nowrap;
+  background: #fff;
+  border: 1.35px solid var(--ink);
+  border-radius: 8px 10px 7px 9px;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.learnToday b {
+  border-radius: 10px;
+  background: var(--hi);
+  color: #241810;
+  min-width: 18px;
+  font-size: 12px;
+}
+.learnToday:hover,
+.learnToday:focus-visible {
+  transform: translateY(-2px);
+  background: var(--pale);
+}
+.atlasToolbar:has(.learnToday) {
+  flex-wrap: wrap;
+}
+.atlasToolbar:has(.learnToday) .atlasActions {
+  flex-wrap: wrap;
+}
+.atlasToolbar:has(.learnToday) .unitIntro {
+  min-width: 205px;
+}
+.planBox.modal {
+  width: min(580px, 100%);
+  line-height: 1.55;
+}
+.planTop {
+  background: var(--wash);
+  padding: 16px 19px;
+  border-left: 4px solid var(--hi);
+  border-radius: 4px 13px 7px 4px;
+  margin: 0 0 14px;
+}
+.planTop span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+}
+.planTop h3 {
+  font-size: 21px;
+  line-height: 1.55;
+  margin: 3px 0;
+}
+.planTop small,
+.learnMeta small,
+.studyPath small,
+.learnTrackInner small {
+  color: #57584e;
+  font-size: 12px;
+}
+.learnBar,
+.learnLimit,
+.learnExtra,
+.learnMark,
+.learnMeta,
+.learnTrackInner {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.learnBar {
+  gap: 6px;
+  border-bottom: 1px solid #ddd9d0;
+  padding-bottom: 9px;
+}
+.learnBar button,
+.learnLimit button {
+  font-size: 13px;
+  font-weight: 620;
+  border-radius: 6px 10px 6px 8px;
+  padding: 7px 13px;
+  background: #fff;
+  min-height: 34px;
+}
+.learnBar .isOn,
+.learnLimit .isOn,
+.learnMark .now {
+  background: var(--hi);
+  color: var(--ink);
+}
+.learnBar button:hover,
+.learnLimit button:hover,
+.learnLink:hover,
+.learnMark button:hover {
+  background: var(--tint);
+}
+.learnLimit {
+  justify-content: flex-end;
+  font-size: 12px;
+  color: #666657;
+  margin: 12px 0 4px;
+}
+.learnLimit button {
+  min-height: 28px;
+  padding: 2px 11px;
+  border: 1px solid #adaea2;
+}
+.learnLine {
+  padding: 11px 0;
+  border-bottom: 1px dashed #d5d4c9;
+}
+.learnLink {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  text-align: left;
+  justify-content: flex-start;
+  font-size: 15px;
+  font-weight: 630;
+  padding: 4px 0;
+  border-radius: 5px;
+  background: transparent;
+}
+.learnLink span {
+  flex: 1;
+  min-width: 0;
+}
+.learnLink b {
+  background: linear-gradient(transparent 48%, var(--hi) 48%);
+  min-width: 40px;
+  text-align: center;
+  font: 600 15px/1.35 var(--hand);
+  padding: 0 4px;
+}
+.learnMeta {
+  padding-left: 49px;
+  margin-top: 4px;
+  column-gap: 16px;
+  row-gap: 4px;
+}
+.learnExtra {
+  margin: 9px 0;
+  column-gap: 15px;
+  row-gap: 5px;
+  font-size: 12px;
+}
+.learnExtra .text,
+.learnMeta .text,
+.learnTrack .text,
+.studyAfter .text,
+.studyPath .text {
+  font-size: 12.5px;
+  min-height: 26px;
+  white-space: normal;
+}
+.planBox .learnHelp {
+  font-size: 12.5px;
+  color: #5a5c4c;
+  line-height: 1.8;
+  margin-top: 14px;
+}
+.learnUnit summary,
+.studyPath summary,
+.studyAfter summary {
+  cursor: pointer;
+  color: var(--accent-ink);
+  font-size: 13px;
+  font-weight: 630;
+  line-height: 1.6;
+  padding: 6px 0;
+}
+.learnUnit summary {
+  padding: 11px 0;
+  font-size: 14px;
+  border-bottom: 1px solid #e1dfd8;
+}
+.studyPath {
+  border-top: 1px solid #e2dfd6;
+  padding-top: 14px;
+}
+.studyPath .pdf {
+  padding-top: 6px;
+  margin-top: 10px;
+  border: 0;
+}
+.studyPath h3 {
+  margin: 0;
+}
+.learnQuiz {
+  border-radius: 6px 13px 7px 10px;
+  background: var(--wash);
+  padding: 13px 15px 8px;
+  margin: 11px 0;
+  font-size: 14px;
+}
+.learnQuiz > b {
+  font-size: 12px;
+  display: inline;
+  letter-spacing: 0.6px;
+  background: linear-gradient(transparent 58%, var(--hi) 58%);
+  color: var(--ink);
+}
+.sheet .learnQuiz p,
+.sheet .learnTip p {
+  font-size: 14px;
+  margin: 6px 0 2px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+.sheet .learnQuiz .learnTrap {
+  border-left: 3px solid var(--hi);
+  padding-left: 9px;
+  color: #555044;
+  font-size: 13px;
+}
+.studyPath .learnSolution {
+  border-top: 1px dashed #deddd3;
+}
+.studyPath .learnSolution summary svg {
+  vertical-align: middle;
+  margin-right: 6px;
+}
+.studyAfter {
+  margin-bottom: 18px;
+}
+.learnMark {
+  gap: 7px;
+  justify-content: flex-start;
+  padding: 6px 0;
+}
+.learnMark button {
+  font-size: 12px;
+  font-weight: 610;
+  min-height: 32px;
+  padding: 5px 9px;
+  box-shadow: none;
+}
+.learnTrack {
+  margin-top: 7px;
+  border-top: 1px dashed #b9b8af;
+}
+.learnTrackInner {
+  justify-content: space-between;
+  gap: 2px 8px;
+}
+.learnTrack .learnMark button {
+  background: #fff;
+}
+.learnTrack .learnMark button.now {
+  background: var(--hi);
+}
+.learnTrack .learnMark button:hover {
+  background: var(--tint);
+}
+.studyPath ~ .selfAssess {
+  border-top: 1px solid #deddd4;
+  padding-top: 15px;
+}
+.studio .topicNo {
+  width: auto;
+  min-width: 35px;
+  white-space: nowrap;
+}
+@media (max-width: 1140px) {
+  .atlasToolbar:has(.learnToday) .atlasActions {
+    gap: 7px;
+  }
+  .learnToday {
+    padding-inline: 9px;
+  }
+}
+@media (max-width: 740px) {
+  .atlasToolbar:has(.learnToday) .atlasActions {
+    gap: 7px;
+    justify-content: flex-start;
+    width: 100%;
+  }
+  .atlasToolbar:has(.learnToday) .focusTool {
+    margin-left: auto;
+  }
+  .learnToday {
+    padding: 4px 9px;
+    font-size: 12px;
+    min-height: 35px;
+  }
+  .learnToday svg {
+    display: none;
+  }
+  .learnMark {
+    gap: 5px;
+  }
+  .learnMark button {
+    padding-inline: 7px;
+  }
+  .learnBar {
+    gap: 3px;
+  }
+  .learnBar button {
+    font-size: 12px;
+    padding: 5px 8px;
+  }
+  .learnTrackInner small {
+    display: none;
+  }
+  .learnMeta {
+    padding-left: 0;
+  }
+  .planTop {
+    padding: 12px;
+  }
+  .learnLink {
+    font-size: 14px;
+  }
+}
+@media (max-width: 425px) {
+  .atlasToolbar:has(.learnToday) .atlasActions {
+    display: grid;
+    grid-template-columns: auto auto 1fr auto;
+  }
+  .atlasToolbar:has(.learnToday) .atlasActions :is(.toggle, .qentry) button {
+    padding-inline: 7px;
+  }
+  .atlasToolbar:has(.learnToday) .atlasActions .qentry svg {
+    display: none;
+  }
+  .learnToday {
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 370px) {
+  .atlasToolbar:has(.learnToday) .atlasActions {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .learnToday {
+    order: 3;
+    flex: 1 1 100%;
+  }
+}
+:is(.learnExtra, .learnMeta, .learnSolution) a > svg + svg {
+  display: none;
+}
+.learnTrack {
+  padding: 1px 22px 4px;
+  margin-top: 0;
+}
+.answerChoice .learnTrack {
+  border-top: 0;
+}
+.answerLong .learnTrack {
+  padding-inline: 16px;
+}
+@media (max-width: 740px) {
+  .answerPanel .learnTrack {
+    padding-inline: 12px;
+  }
+}
+@media (max-width: 360px) {
+  .answerPanel .learnTrack {
+    padding-inline: 8px;
+  }
+  .learnTrackInner {
+    column-gap: 4px;
+  }
+  .learnTrack .learnMark {
+    gap: 3px;
+  }
+  .learnTrack .learnMark button {
+    padding-inline: 3px;
+  }
+  .learnTrack .text {
+    font-size: 12px;
+  }
+}
+
+/* 把短提示放到上方，避开作答和翻页按钮。 */
+
+#dialog:has(.learnTrack) ~ #toast,
+#over:has(.studyPath) ~ #toast {
+  top: max(12px, env(safe-area-inset-top));
+  bottom: auto;
+  max-width: calc(100vw - 124px);
+  padding: 8px 12px;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* 解析展开后，题目和操作按钮仍然可见。 */
+
+.answerChoice.withReason {
+  --margin-note: 22px;
+  max-height: 45vh;
+  max-height: min(45dvh, 440px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  border-top: 1px solid var(--pressed);
+  background: white;
+}
+.withReason:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: -3px;
+}
+.withReason .answerRow {
+  padding-block: 7px;
+  padding-inline: var(--margin-note);
+  gap: 3px 10px;
+}
+.withReason .answerRow .keyLink {
+  background: transparent;
+}
+.mcReason {
+  padding: 10px var(--margin-note) 0;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.mcReason p {
+  margin: 0;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: inherit;
+}
+.mcReason b {
+  display: inline-block;
+  margin-right: 0.65em;
+  font-size: 0.9em;
+  font-weight: 680;
+  background: linear-gradient(transparent 54%, var(--hi) 54%, var(--hi) 85%, transparent 85%);
+}
+.mcReason .mcTrap {
+  padding: 0 0 0 9px;
+  border-left: 3px solid var(--hi);
+  font-size: 14px;
+  color: #4f4c45;
+  margin-top: 6px;
+}
+.mcReason .mcTrap b {
+  color: var(--accent-ink);
+  background: none;
+}
+.withReason .learnExtra {
+  margin: 4px var(--margin-note) 0;
+  gap: 2px 16px;
+}
+.withReason .learnExtra .text {
+  padding-inline: 0;
+  background: none;
+}
+.withReason .learnTrack {
+  margin-top: 4px;
+  padding-bottom: 7px;
+}
+@media (max-width: 740px) {
+  .answerChoice.withReason {
+    --margin-note: 12px;
+  }
+  .mcReason {
+    padding-top: 7px;
+    line-height: 1.65;
+  }
+  .mcReason p {
+    font-size: 14px;
+  }
+  .mcReason .mcTrap {
+    font-size: 13px;
+  }
+}
+@media (max-height: 480px) {
+  .answerChoice.withReason {
+    max-height: 36dvh;
+  }
+  .withReason .answerRow {
+    padding-block: 3px;
+  }
+  .withReason .answerResult strong {
+    min-height: 26px;
+    font-size: 16px;
+  }
+}

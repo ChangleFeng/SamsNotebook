@@ -1,0 +1,575 @@
+/* CSP 选项、人文地理原卷、微积分 AB 筛选和新旧题库。 */
+
+.cspPick {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  margin: 14px auto 10px;
+  flex-wrap: wrap;
+}
+.cspPick b,
+.cspNote,
+.cspResult {
+  font-size: 13px;
+}
+.cspPick button {
+  font: 600 15px var(--mono);
+  background: #fff;
+  border: 1px solid var(--stroke);
+  border-radius: 9px 8px 10px 7px;
+  min-width: 43px;
+  min-height: 38px;
+  transition: transform 0.15s;
+}
+.cspPick button:hover {
+  transform: translateY(-2px);
+  border-color: var(--ink);
+}
+.cspPick button[aria-pressed="true"] {
+  background: var(--hi);
+  border-color: var(--ink);
+  box-shadow: 1.5px 2px 0 var(--ink);
+}
+.cspResult {
+  padding: 4px 8px;
+  font-weight: 600;
+  border-radius: 7px;
+}
+.cspResult.hit {
+  color: #136141;
+  background: #e5f8ec;
+}
+.cspResult.miss {
+  color: #7c3907;
+  background: #fff0d9;
+}
+.cspNote {
+  line-height: 1.65;
+  margin: 8px 0 12px;
+  color: #54554c;
+}
+.cspNote summary {
+  cursor: pointer;
+  width: fit-content;
+}
+.cspNote[open] {
+  padding: 9px 13px;
+  background: var(--wash);
+  border-radius: 10px;
+}
+.cspNote p {
+  margin: 5px 0;
+}
+html[data-course="csp"] .answerRow {
+  flex-wrap: wrap;
+}
+.cspReview {
+  padding: 5px 12px;
+  margin: 0 auto;
+}
+html[data-course="csp"] .sourceJump {
+  flex-wrap: wrap;
+}
+html[data-course="csp"] .typePills {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+html[data-course="csp"] .answerResult strong {
+  white-space: nowrap;
+  min-width: max-content;
+}
+@media (max-width: 860px) {
+  html[data-course="csp"] .catKinds {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  html[data-course="csp"] .catKinds button {
+    grid-column: auto;
+    min-width: 0;
+    padding-inline: 2px;
+    width: 100%;
+  }
+}
+@media (max-width: 480px) {
+  html[data-course="csp"] .catKinds button {
+    font-size: 12px;
+    display: grid;
+    gap: 3px;
+    justify-items: center;
+  }
+}
+
+/* 人文地理历年原卷和作答区 */
+.geoPapers,
+.geoHead,
+.geoNote {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.geoPapers {
+  margin: 12px 0 0;
+  padding: 12px 15px;
+  border-radius: 14px 10px 12px 9px;
+  background: var(--wash);
+  gap: 14px;
+}
+.geoPapers .qfield {
+  flex: 1 1 105px;
+  margin: 0;
+  max-width: 195px;
+  min-width: 0;
+  font-size: 13px;
+}
+.geoPapers .qfield select {
+  height: 36px;
+  background: #fff;
+  width: 100%;
+}
+.geoPapers > div {
+  margin-left: auto;
+  font-size: 14px;
+}
+.geoPapers small,
+.geoHint {
+  display: block;
+  margin-top: 5px;
+  line-height: 1.65;
+  font-size: 12px;
+}
+.geoWeb {
+  margin-top: 12px;
+  background: white;
+  border-radius: 13px 9px 11px 15px;
+  border: 1px solid var(--stroke);
+  padding: 18px 21px;
+  line-height: 1.75;
+}
+html[data-course="geo"] .sourceJump:empty {
+  display: none;
+}
+.geoHead {
+  justify-content: space-between;
+}
+.geoHead h3 {
+  font-size: 18px;
+  margin: 0;
+}
+.geoHead > a,
+.geoHead a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 9px;
+  text-decoration: none;
+  font-size: 14px;
+  border: 1px solid var(--ink);
+  background: var(--hi);
+  color: var(--ink);
+  box-shadow: 1.5px 2px 0 var(--ink);
+}
+.geoImageError {
+  padding: 10px 16px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.geoPrompt summary {
+  font-weight: 650;
+  cursor: pointer;
+}
+.geoHead small {
+  color: var(--muted);
+}
+.geoPrompt {
+  padding: 11px 16px;
+  margin: 16px 0;
+  border-left: 3px solid var(--accent-ink);
+  font-size: 15px;
+  background: var(--wash);
+}
+.geoPrompt p {
+  margin: 3px 0;
+}
+.geoPrompt summary,
+.geoNote b {
+  color: var(--accent-ink);
+  font-size: 14px;
+}
+.geoNote {
+  gap: 5px;
+  justify-content: space-between;
+}
+.geoNote span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.geoNote textarea {
+  width: 100%;
+  border: 1px solid var(--stroke);
+  border-radius: 9px;
+  padding: 10px 13px;
+  line-height: 1.6;
+  font-size: 15px;
+  resize: vertical;
+  color: var(--ink);
+}
+@media (max-width: 590px) {
+  .geoWeb {
+    padding: 13px;
+  }
+  .geoPapers > div {
+    width: 100%;
+  }
+  .geoPapers small {
+    display: inline;
+    margin-left: 6px;
+  }
+  .geoPapers {
+    gap: 6px;
+  }
+  .geoPrompt {
+    padding: 8px 10px;
+  }
+  .geoNote textarea {
+    font-size: 16px;
+  }
+  .geoHead h3 {
+    font-size: 16px;
+  }
+}
+
+/* 微积分 AB 和 BC 共用地图，筛选状态与其他课程分开。 */
+
+.calcTools,
+.calcFilter,
+.calcFilter button,
+.calcBox {
+  display: flex;
+  align-items: center;
+}
+.calcTools {
+  gap: 6px 16px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin: 10px 0 14px;
+}
+.calcTools .cspNote {
+  margin: 0;
+  font-size: 14px;
+}
+.calcTools .cspNote[open] {
+  flex-basis: 100%;
+}
+.calcFilter {
+  grid-column: 1/-1;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  line-height: 1.5;
+}
+.calcFilter > span {
+  color: var(--sub);
+  font-size: 13px;
+}
+.calcFilter button {
+  gap: 8px;
+  background: white;
+  border: 1.3px solid var(--stroke);
+  padding: 7px 12px;
+  min-height: 37px;
+  border-radius: 8px 11px 8px 9px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 660;
+  transition: transform 0.15s;
+}
+.calcFilter button:hover {
+  transform: translateY(-1px);
+  border-color: var(--ink);
+}
+.calcBox {
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  background: white;
+  border: 1.4px solid currentColor;
+  border-radius: 4px;
+}
+.calcFilter button[aria-pressed="true"] {
+  background: var(--hi);
+  border-color: var(--ink);
+  box-shadow: 1.5px 2px 0 var(--ink);
+}
+.calcFilter button[aria-pressed="true"] .calcBox {
+  background: var(--ink);
+  color: white;
+  border: 0;
+}
+.drawModal .calcFilter,
+.planBox .calcFilter {
+  margin: 10px 0 14px;
+}
+html[data-course="bc"] .catDesc .bcBadge,
+html[data-course="bc"] .zBody .bcBadge {
+  margin-right: 7px;
+}
+html[data-course="bc"] .typePills {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+html[data-course="bc"] .sourceJump,
+html[data-course="bc"] .answerRow {
+  flex-wrap: wrap;
+}
+html[data-course="bc"] .paperLabel .bcBadge {
+  font-size: 13px;
+}
+html[data-course="bc"] .catDesc b {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 860px) {
+  html[data-course="bc"] .catKinds {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  html[data-course="bc"] .catKinds button {
+    grid-column: auto;
+    min-width: 0;
+    padding-inline: 2px;
+    width: 100%;
+  }
+}
+@media (max-width: 600px) {
+  html[data-course="bc"] .catKinds button {
+    font-size: 13px;
+    display: grid;
+    gap: 3px;
+    justify-items: center;
+  }
+  html[data-course="bc"] .catKinds button:last-child {
+    grid-column: auto;
+  }
+  html[data-course="bc"] .calcFilter > span {
+    font-size: 12px;
+  }
+}
+
+/* 新旧版本切换、难度排序和考题出处 */
+.editionPicker,
+.sortField .qfield,
+.sortField {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.editionPicker {
+  margin: 8px 0;
+}
+.editionPicker button {
+  padding: 6px 10px;
+  border: 1px solid var(--stroke);
+  font-size: 13px;
+  border-radius: 9px;
+  background: white;
+}
+.editionPicker button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--ink);
+  box-shadow: 1px 2px var(--ink);
+}
+.edTag {
+  display: inline-block;
+  padding: 1px 6px;
+  margin-right: 6px;
+  background: #f1f2ed;
+  border-radius: 5px;
+  font-weight: 560;
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.edTag.fresh {
+  background: var(--wash);
+  box-shadow: inset 0 -3px var(--accent);
+}
+.sortField .qfield {
+  margin: 0;
+  display: flex;
+  gap: 7px;
+  flex-direction: row;
+  align-items: center;
+}
+.sortField .qfield select {
+  width: auto;
+  max-width: 100%;
+  font-size: 13px;
+  padding: 5px 7px;
+  height: 33px;
+  border-radius: 7px;
+}
+.sortField .qfield span,
+.scaleHelp {
+  font-size: 13px;
+  color: #52554c;
+}
+.catResultHead {
+  flex-wrap: wrap;
+}
+.scaleHelp {
+  margin: 10px 0 16px;
+  line-height: 1.75;
+}
+.scaleHelp summary {
+  cursor: pointer;
+  width: fit-content;
+  font-weight: 580;
+}
+.scaleHelp[open] {
+  padding: 10px 14px;
+  background: var(--wash);
+  border-radius: 10px;
+}
+.scaleHelp ol,
+.scaleHelp ul {
+  padding-left: 1.5em;
+}
+.recallMini {
+  font-size: 14px;
+  color: var(--ink);
+}
+.zoneRoster > .pair {
+  flex-wrap: wrap;
+}
+@media (max-width: 630px) {
+  .editionPicker button {
+    padding: 5px 7px;
+    font-size: 12px;
+  }
+  .catResultHead {
+    gap: 6px;
+  }
+  .sortField .qfield span {
+    display: none;
+  }
+}
+.cbStamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  color: var(--ink, #222);
+  font-size: 12px;
+  line-height: 1.6;
+  padding: 1px 7px;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  white-space: normal;
+  margin: 2px 8px 2px 0;
+  background: var(--wash, #f5f6ef);
+  vertical-align: middle;
+}
+.cbLine {
+  display: flex;
+  align-items: center;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.cbLine label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: #504f4a;
+}
+.cbLine select {
+  border: 1px solid #b8b8b0;
+  padding: 7px 12px;
+  background: white;
+  border-radius: 8px;
+  font: inherit;
+  color: #24241d;
+  min-height: 36px;
+}
+.cbNotes {
+  font-size: 13px;
+  color: #585851;
+  line-height: 1.65;
+  max-width: 750px;
+}
+.cbNotes summary {
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.cbNotes[open] {
+  flex-basis: 100%;
+}
+.cbReference {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+  gap: 10px;
+  margin: 14px;
+  padding: 20px;
+  background: white;
+  border-radius: 10px;
+  cursor: auto;
+}
+.cbReference h3,
+.cbReference p {
+  margin: 0;
+}
+.cbReference a {
+  padding: 10px 16px;
+  color: #151616;
+  border: 1px solid;
+  border-radius: 7px;
+  box-shadow: 2px 2px #171717;
+}
+.cbOrigins {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 6px 0 12px;
+  align-items: center;
+}
+.cbOrigins a {
+  white-space: normal;
+}
+.cbLine .editionPicker {
+  margin: 0;
+}
+@media (max-width: 720px) {
+  .cbLine {
+    gap: 8px;
+  }
+  .cbLine label {
+    flex-direction: column;
+    align-items: start;
+  }
+  .cbStamp {
+    white-space: normal;
+  }
+}
+.mcReason p,
+.answerText p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 4;
+}
+.paperExtra small:empty {
+  display: none;
+}
+.calcTools .editionPicker {
+  flex-wrap: wrap;
+}
+.edTag {
+  white-space: nowrap;
+}
+.catRow .catDesc {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

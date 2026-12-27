@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="referrer" content="no-referrer" />
+    <title>知图 Atlas · AP 学习地图</title>
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/progress.css" />
+    <link rel="stylesheet" href="./styles/practice.css" />
+    <link rel="stylesheet" href="./styles/question-types.css" />
+    <link rel="stylesheet" href="./styles/navigation.css" />
+    <link rel="stylesheet" href="./styles/knowledge-map.css" />
+    <link rel="stylesheet" href="./styles/responsive.css" />
+    <link rel="stylesheet" href="./styles/theme.css" />
+    <link rel="stylesheet" href="./styles/notebook.css" />
+    <link rel="stylesheet" href="./styles/illustrations.css" />
+    <link rel="stylesheet" href="./styles/interactions.css" />
+    <link rel="stylesheet" href="./styles/study-guides.css" />
+    <link rel="stylesheet" href="./styles/catalog.css" />
+    <link rel="stylesheet" href="./styles/course-filters.css" />
+    <link rel="stylesheet" href="./styles/paper-builder.css" />
+    <link rel="stylesheet" href="./styles/paper-preview.css" />
+    <link rel="stylesheet" href="./styles/language.css" />
+  </head>
+  <body>
+    <div id="page"></div>
+    <div id="over"></div>
+    <div id="dialog"></div>
+    <div id="toast" aria-live="polite" role="status"></div>
+    <input type="file" accept=".json,application/json" id="file" hidden />
+    <noscript>请启用 JavaScript 后再打开知图。</noscript>
+
+    <!-- 题库数据与程序分开存放，避免代码中出现大段图片和题目。 -->
+    <script defer src="./data/atlas-data.js"></script>
+
+    <!-- 应用启动、导航和事件 -->
+    <script defer src="./js/core/ViewState.js"></script>
+    <script defer src="./js/core/Dom.js"></script>
+    <script defer src="./js/core/Routes.js"></script>
+    <script defer src="./js/core/Actions.js"></script>
+    <script defer src="./js/core/Events.js"></script>
+    <script defer src="./js/core/BrowserTools.js"></script>
+
+    <!-- 中英文界面 -->
+    <script defer src="./js/language/Language.js"></script>
+    <script defer src="./js/language/Translation.js"></script>
+    <script defer src="./js/language/Labels.js"></script>
+
+    <!-- 自评、同步和备份 -->
+    <script defer src="./js/progress/Levels.js"></script>
+    <script defer src="./js/progress/ProgressStore.js"></script>
+    <script defer src="./js/progress/Overview.js"></script>
+    <script defer src="./js/progress/HistoryView.js"></script>
+    <script defer src="./js/progress/Backup.js"></script>
+
+    <!-- 手绘图标和主题色 -->
+    <script defer src="./js/art/Icons.js"></script>
+    <script defer src="./js/art/CourseTheme.js"></script>
+    <script defer src="./js/art/CoverArt.js"></script>
+    <script defer src="./js/art/StickFigures.js"></script>
+    <script defer src="./js/art/Marker.js"></script>
+
+    <!-- 考纲和知识地图 -->
+    <script defer src="./js/map/Courses.js"></script>
+    <script defer src="./js/map/KnowledgeMap.js"></script>
+    <script defer src="./js/map/TopicDetails.js"></script>
+
+    <!-- 页面布局和弹窗 -->
+    <script defer src="./js/ui/Navigation.js"></script>
+    <script defer src="./js/ui/Layout.js"></script>
+    <script defer src="./js/ui/Dialogs.js"></script>
+    <script defer src="./js/ui/Search.js"></script>
+
+    <!-- 题库和筛选 -->
+    <script defer src="./js/bank/QuestionSources.js"></script>
+    <script defer src="./js/bank/ReleasedExams.js"></script>
+    <script defer src="./js/bank/QuestionBank.js"></script>
+    <script defer src="./js/bank/PracticeGroups.js"></script>
+    <script defer src="./js/bank/CatalogFilters.js"></script>
+    <script defer src="./js/bank/CatalogView.js"></script>
+    <script defer src="./js/bank/CatalogActions.js"></script>
+    <script defer src="./js/bank/LongQuestions.js"></script>
+    <script defer src="./js/bank/QuestionTags.js"></script>
+    <script defer src="./js/bank/Difficulty.js"></script>
+
+    <!-- 抽题与答题 -->
+    <script defer src="./js/practice/DrawHistory.js"></script>
+    <script defer src="./js/practice/RandomDraw.js"></script>
+    <script defer src="./js/practice/DrawPicker.js"></script>
+    <script defer src="./js/practice/QuestionLookup.js"></script>
+    <script defer src="./js/practice/PracticeView.js"></script>
+    <script defer src="./js/practice/PracticeActions.js"></script>
+    <script defer src="./js/practice/Answers.js"></script>
+
+    <!-- 试卷排版和导出 -->
+    <script defer src="./js/pdf/PdfExport.js"></script>
+    <script defer src="./js/pdf/PdfLayout.js"></script>
+
+    <!-- 各科专有逻辑 -->
+    <script defer src="./js/subjects/Calculus.js"></script>
+    <script defer src="./js/subjects/Statistics.js"></script>
+    <script defer src="./js/subjects/Mechanics.js"></script>
+    <script defer src="./js/subjects/ComputerScience.js"></script>
+    <script defer src="./js/subjects/Geography.js"></script>
+    <script defer src="./js/subjects/Physics.js"></script>
+
+    <!-- 学案和复习 -->
+    <script defer src="./js/study/StudyGuides.js"></script>
+    <script defer src="./js/study/ReviewLog.js"></script>
+    <script defer src="./js/study/ReviewPlan.js"></script>
+
+    <!-- 组卷和题目预览 -->
+    <script defer src="./js/paper/PaperSelection.js"></script>
+    <script defer src="./js/paper/PaperFilters.js"></script>
+    <script defer src="./js/paper/PaperView.js"></script>
+    <script defer src="./js/paper/PaperPreview.js"></script>
+    <script defer src="./js/paper/PaperActions.js"></script>
+
+    <!-- 主入口必须最后运行。 -->
+    <script defer src="./js/core/App.js"></script>
+  </body>
+</html>

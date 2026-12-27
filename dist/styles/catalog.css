@@ -1,0 +1,544 @@
+/* 题库目录、搜索筛选、题目排序和原图缩放。 */
+
+.studio:has(.catalog) .cover {
+  margin-bottom: 12px;
+}
+.panel.catalog {
+  padding: clamp(16px, 2vw, 30px);
+  overflow: visible;
+}
+.bankTitle,
+.bankTitle > div,
+.catKinds,
+.catDraw,
+.catPages,
+.catDrawBtns,
+.catResultHead,
+.catDirect,
+.catRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.bankTitle,
+.catDraw,
+.catResultHead {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.bankTitle h2 {
+  font-size: 22px;
+  letter-spacing: 0.02em;
+  margin: 0;
+  background: linear-gradient(transparent 61%, var(--hi) 61%, var(--hi) 90%, transparent 90%);
+}
+.bankTitle span,
+.catResultHead small,
+.catRow small,
+.catEmpty {
+  color: #62635b;
+  font-size: 12px;
+  font-weight: 450;
+}
+.catKinds {
+  margin: 18px 0 12px;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.catKinds button,
+.catPages button {
+  font-weight: 610;
+  background: white;
+  border: 1px solid #d0d1cb;
+  border-radius: 9px 8px 10px 7px;
+  padding: 8px 13px;
+  font-size: 13px;
+  min-height: 37px;
+}
+.catKinds button small {
+  color: var(--accent-ink);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.catKinds button[aria-pressed="true"],
+.catPages button.selected {
+  background: var(--hi);
+  color: var(--ink);
+  border: 1.3px solid var(--ink);
+  box-shadow: 1.7px 2px 0 var(--ink);
+}
+.catKinds button[aria-pressed="true"] small {
+  color: var(--ink);
+}
+.catKinds button:hover,
+.catPages button:hover {
+  border-color: var(--ink);
+  transform: translateY(-2px);
+}
+.catFilters {
+  display: grid;
+  grid-template-columns: 1.22fr 1.4fr 0.82fr 0.99fr 1.42fr;
+  gap: 10px;
+  align-items: end;
+}
+.catFilters .qfield {
+  margin: 0;
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+}
+.catFilters .qfield span {
+  font-size: 12px;
+  color: #4f5349;
+  font-weight: 580;
+}
+.catFilters .qfield select,
+.catFind {
+  font: inherit;
+  font-size: 13px;
+  height: 38px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  background: white;
+  color: var(--ink);
+  border: 1px solid #c6c8c0;
+  border-radius: 8px;
+  padding: 0 8px;
+}
+.catFind {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.catFind svg {
+  flex-shrink: 0;
+}
+.catFind input {
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  padding: 0;
+  outline: none;
+  background: transparent;
+  border: none;
+}
+.catFind:focus-within,
+.catFilters select:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 1px;
+}
+.catDraw {
+  margin: 16px 0 10px;
+  padding: 11px 15px;
+  border-radius: 11px 14px 9px 13px;
+  background: var(--wash);
+  gap: 8px;
+}
+.catDraw .qty > span {
+  margin-right: 7px;
+  color: var(--ink);
+}
+.catDraw .qty button:disabled {
+  opacity: 0.45;
+}
+.catDraw .qtyIssue:not(:empty) {
+  order: 3;
+  width: 100%;
+}
+.catDraw .qty button[aria-pressed="true"] {
+  background: var(--hi);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.catDrawBtns {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.catDrawBtns button {
+  font-size: 13px;
+  min-height: 35px;
+}
+.catResultHead {
+  font-size: 13px;
+  scroll-margin-top: 95px;
+  min-height: 40px;
+}
+.catResultHead b {
+  font-weight: 580;
+}
+
+/* 题目行和右侧标记 */
+.catRow {
+  background: transparent;
+  border-top: 1px solid var(--stroke);
+  width: 100%;
+  padding: 13px 8px;
+  text-align: left;
+  gap: 18px;
+  justify-content: flex-start;
+  line-height: 1.55;
+}
+.catRow:hover {
+  background: var(--wash);
+}
+.catRow:hover > svg {
+  transform: translateX(3px);
+}
+.catRow small {
+  display: block;
+  margin-top: 3px;
+}
+.catRow > svg,
+.catNumber,
+.catScore {
+  flex-shrink: 0;
+}
+.catNumber {
+  font: 600 14px/1.45 var(--mono);
+  color: var(--accent-ink);
+  min-width: 64px;
+}
+.catNumber small {
+  font: 500 11px/1.55 system-ui;
+}
+.catDesc {
+  min-width: 0;
+  flex: 1;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.catRow b {
+  font-weight: 610;
+}
+.catScore {
+  text-align: right;
+  font-size: 13px;
+}
+.catScore small {
+  font-size: 11px;
+}
+.catMark {
+  font-size: 12px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: #fff1dd;
+  color: #7c4000;
+  white-space: nowrap;
+}
+.catMark.good {
+  background: #e9f9ec;
+  color: #205b39;
+}
+.catDirect {
+  font-size: 13px;
+  background: var(--wash);
+  padding: 8px 10px;
+  margin: 12px 0;
+  border-radius: 10px;
+}
+.catPages {
+  justify-content: center;
+  margin: 14px 0 0;
+  gap: 7px;
+}
+.catPages button {
+  padding: 5px 8px;
+  min-width: 33px;
+  min-height: 33px;
+}
+.catPages span {
+  font-size: 12px;
+}
+.catEmpty {
+  padding-block: 12px;
+}
+.answerLong .learnExtra {
+  padding: 4px 16px;
+}
+@media (max-width: 1300px) {
+  .barBody:has([data-id="catalog"]) nav {
+    gap: clamp(11px, 1.45vw, 21px);
+  }
+  .barBody:has([data-id="catalog"]) .findTopic kbd {
+    display: none;
+  }
+  .catKinds button {
+    padding-inline: 10px;
+  }
+}
+@media (min-width: 1001px) and (max-width: 1150px), (min-width: 741px) and (max-width: 918px) {
+  .barBody:has([data-id="catalog"]) .findTopic span {
+    display: none;
+  }
+  .barBody:has([data-id="catalog"]) .findTopic {
+    width: 36px;
+    min-width: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+  .barBody:has([data-id="catalog"]) nav svg {
+    display: none;
+  }
+}
+@media (max-width: 1150px) {
+  .catFilters {
+    gap: 7px;
+    grid-template-columns: 1.2fr 1.2fr 0.85fr 1fr 1.2fr;
+  }
+}
+@media (max-width: 810px) {
+  .catFilters {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .catFind {
+    grid-column: span 2;
+  }
+  .catKinds button {
+    font-size: 12px;
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 740px) {
+  .bankTitle > div {
+    gap: 8px;
+  }
+  .bankTitle h2 {
+    font-size: 18px;
+  }
+  .bankTitle .text {
+    font-size: 12px;
+  }
+  .bankTitle span {
+    font-size: 11px;
+  }
+  .catRow {
+    gap: 8px;
+    padding: 12px 0;
+    flex-wrap: wrap;
+  }
+  .catRow .catNumber {
+    font-size: 13px;
+    min-width: 52px;
+  }
+  .catRow .catScore {
+    font-size: 12px;
+  }
+  .catRow small {
+    font-size: 11px;
+  }
+  .catRow .catScore small {
+    font-size: 10px;
+  }
+  .catDesc {
+    font-size: 13px;
+    flex: 1 1 110px;
+  }
+  .catDraw {
+    padding: 10px;
+  }
+  .catDrawBtns .text {
+    padding: 3px;
+  }
+  .catPages {
+    gap: 4px;
+  }
+  .catPages button {
+    min-width: 28px;
+    padding-inline: 5px;
+  }
+  .catResultHead {
+    scroll-margin-top: 120px;
+  }
+  .catDraw .qty label input {
+    width: 51px;
+  }
+  .catDraw .qty > span {
+    margin-right: 0;
+  }
+  .barBody:has([data-id="catalog"]) nav {
+    gap: 0;
+  }
+}
+@media (max-width: 600px) {
+  .panel.catalog {
+    padding: 13px;
+  }
+  .bankTitle {
+    gap: 8px;
+  }
+  .bankTitle > div {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .catKinds {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    margin: 9px 0;
+  }
+  .catKinds button {
+    grid-column: span 2;
+    display: grid;
+    gap: 0;
+    justify-items: center;
+    padding: 4px 1px;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+  .catKinds button:nth-last-child(-n + 2) {
+    grid-column: span 3;
+    display: flex;
+    gap: 6px;
+    min-height: 32px;
+  }
+  .catFilters {
+    grid-template-columns: 1fr 1fr;
+  }
+  .catFilters .qfield {
+    gap: 2px;
+  }
+  .catFilters .qfield select,
+  .catFind {
+    height: 35px;
+    font-size: 12px;
+  }
+  .catFind input {
+    font-size: 16px;
+  }
+  .catFind input::placeholder {
+    font-size: 13px;
+  }
+  .catRow > svg {
+    display: none;
+  }
+  .catRow {
+    display: grid;
+    grid-template-columns: 56px 1fr auto;
+    gap: 3px 7px;
+  }
+  .catRow .catScore {
+    grid-column: 3;
+    grid-row: 1;
+    max-width: 88px;
+  }
+  .catRow .catMark {
+    grid-column: 2/4;
+    justify-self: start;
+  }
+  .catDraw {
+    margin-top: 10px;
+  }
+  .catDraw .qty input {
+    width: 43px;
+  }
+  .catDraw .qty button {
+    min-width: 28px;
+    padding-inline: 5px;
+  }
+  .catDrawBtns {
+    gap: 6px;
+  }
+  .catDrawBtns button {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  .barBody:has([data-id="catalog"]) nav svg {
+    display: none;
+  }
+}
+@media (max-width: 370px) {
+  .barBody:has([data-id="catalog"]) nav button {
+    font-size: 11.5px;
+  }
+  .catKinds button {
+    font-size: 11px;
+  }
+  .catDraw .qty > span {
+    display: none;
+  }
+  .catPages button {
+    min-width: 25px;
+  }
+}
+.answerChoice .answerResult.annotated strong {
+  color: #704416;
+  background: #fff0d9;
+}
+.answerChoice .answerResult.checked strong {
+  padding-inline: 7px;
+  font-size: 16px;
+  white-space: nowrap;
+}
+.answerChoice .answerRow:has(.annotated) {
+  flex-wrap: wrap;
+}
+.catResultHead {
+  padding: 2px 0;
+}
+@media (max-width: 600px) {
+  .catDraw .qty {
+    gap: 4px;
+  }
+  .catDraw .qty > span {
+    margin-right: 0;
+  }
+  .catDraw .qty label {
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+/* 放大原卷图片 */
+.paperImages[role="button"] {
+  cursor: zoom-in;
+}
+.paperImages.enlarged {
+  cursor: zoom-out;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+.paperImages.enlarged img {
+  width: 165%;
+  max-width: none;
+}
+.zoomTip {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--accent-ink);
+}
+@media (max-width: 740px) {
+  .paperImages.enlarged img {
+    width: 235%;
+  }
+  .zoomTip {
+    margin-left: 0;
+  }
+}
+.catDesc {
+  font-size: 1rem;
+}
+.catRow small {
+  font-size: 0.75rem;
+}
+.catRow .catScore small {
+  font-size: 0.75rem;
+}
+.catFilters select {
+  appearance: none;
+  background-image: url("./icons/filter-arrow.svg") !important;
+  background-position: right 9px center !important;
+  background-repeat: no-repeat !important;
+  padding-right: 27px !important;
+}
+@media (max-width: 600px) {
+  .catDesc {
+    font-size: 0.875rem;
+  }
+  .catRow .catScore small {
+    font-size: 0.75rem;
+    max-width: 74px;
+  }
+}

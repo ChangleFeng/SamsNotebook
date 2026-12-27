@@ -1,0 +1,472 @@
+/* 全站手绘主题。插图和大标题用矢量图，批注用手写字体，长文保留正文字体。 */
+
+html {
+  --paper: #ffffff;
+  --ink: #191a17;
+  --sub: #565852;
+  --muted: #706e64;
+  --blue: #191a17;
+  --stroke: #deddd4;
+  --pen: #22231e;
+  --hand: "Bradley Hand", "Chalkboard SE", "Segoe Print", "Comic Sans MS", "Kaiti SC", cursive;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --mark: polygon(
+    1% 12%,
+    5% 6%,
+    6% 10%,
+    28% 4%,
+    53% 8%,
+    78% 3%,
+    94% 6%,
+    99% 2%,
+    98.5% 25%,
+    100% 38%,
+    98% 90%,
+    96% 86%,
+    95% 96%,
+    67% 92%,
+    40% 98%,
+    25% 92%,
+    6% 99%,
+    5% 93%,
+    0 97%,
+    1.5% 75%,
+    0 62%
+  );
+  --edge: 52% 48% 51% 49% / 47% 52% 48% 53%;
+  background: var(--paper);
+  color: var(--ink);
+}
+body {
+  background: var(--paper);
+}
+
+/* 课程荧光笔颜色由 --hi 控制。掌握等级使用各自的 --tone。 */
+
+html:not([data-course]),
+html[data-course="mech"],
+.coursegrid button[data-id="mech"] {
+  --hi: #73c7ff;
+}
+html[data-course="p1"],
+.coursegrid button[data-id="p1"] {
+  --hi: #ffb654;
+}
+html[data-course="p2"],
+.coursegrid button[data-id="p2"] {
+  --hi: #54e1ca;
+}
+html[data-course="em"],
+.coursegrid button[data-id="em"] {
+  --hi: #cc9bff;
+}
+html[data-course="bc"],
+.coursegrid button[data-id="bc"] {
+  --hi: #ff99cc;
+}
+html[data-course="csa"],
+.coursegrid button[data-id="csa"] {
+  --hi: #99aaff;
+}
+html[data-course="csp"],
+.coursegrid button[data-id="csp"] {
+  --hi: #ffed4f;
+}
+html[data-course="geo"],
+.coursegrid button[data-id="geo"] {
+  --hi: #87d985;
+}
+html[data-course="cyber"],
+.coursegrid button[data-id="cyber"] {
+  --hi: #ccf252;
+}
+html[data-course="stats"],
+.coursegrid button[data-id="stats"] {
+  --hi: #ff9582;
+}
+html,
+.coursegrid button {
+  --pale: color-mix(in srgb, var(--hi) 46%, white);
+  --tint: color-mix(in srgb, var(--hi) 25%, white);
+  --wash: color-mix(in srgb, var(--hi) 12%, white);
+  --hover: color-mix(in srgb, var(--hi) 34%, white);
+  --pressed: color-mix(in srgb, var(--hi) 90%, var(--ink));
+  --accent-ink: color-mix(in srgb, var(--hi) 32%, #10110f);
+  --edge-ink: color-mix(in srgb, var(--hi) 54%, #20211b);
+}
+
+button:focus-visible,
+a:focus-visible,
+.qfield select:focus,
+.qty label input:focus,
+.goIndex input:focus {
+  outline-color: var(--accent-ink);
+  outline-offset: 3px;
+}
+input:focus,
+textarea:focus,
+.sheet textarea:focus,
+.modal input:focus,
+.modal textarea:focus {
+  border-color: var(--accent-ink);
+  box-shadow: 0 0 0 3px var(--tint);
+}
+::selection {
+  background: var(--pale);
+  color: var(--ink);
+}
+
+/* 侧栏里的手绘标记 */
+.rail {
+  background: var(--paper);
+  border-color: #c9c7bb;
+  border-width: 1px;
+}
+.railBrand {
+  padding-inline: 21px;
+}
+.wordmark {
+  line-height: 1;
+  color: var(--ink);
+}
+.readerMark {
+  display: block;
+  flex: none;
+  pointer-events: none;
+}
+.wordmark .readerMark {
+  width: 51px;
+  height: 51px;
+}
+.railOpen .readerMark {
+  display: none;
+}
+@media (max-width: 740px) {
+  .railOpen .readerMark {
+    display: block;
+    width: 39px;
+    height: 39px;
+    margin-right: 3px;
+  }
+  .railOpen svg:not(.readerMark) {
+    width: 17px;
+    height: 17px;
+  }
+}
+.rail .chooseCourse,
+.findTopic,
+.focusTool,
+.light {
+  color: var(--ink);
+  background: #fff;
+  border: 1.4px solid #373930;
+  border-radius: 10px 7px 9px 6px / 6px 10px 6px 8px;
+  box-shadow: 1.5px 2px 0 #282920;
+}
+.rail .chooseCourse:hover,
+.findTopic:hover,
+.focusTool:hover,
+.light:enabled:hover {
+  background: var(--tint);
+  border-color: #23241f;
+  color: #181816;
+  box-shadow: 2px 3px 0 #282920;
+}
+.chooseCourse > svg,
+.railCaption,
+.railCaption span,
+.rail .sectionNav > b,
+.railTools button,
+.railBottom .pair span,
+.railBottom .pair span b,
+.rail .sectionNav button svg,
+.unitIndex,
+.railOpen {
+  color: var(--ink);
+}
+.courseEmblem,
+.zoneIcon,
+.symbol {
+  background: var(--hi);
+  color: var(--ink);
+  border-radius: var(--edge);
+  transform: rotate(-5deg);
+}
+.railCaption,
+.rail .sectionNav > b {
+  font-weight: 670;
+  color: #636459;
+}
+.railCaption span {
+  font: 16px/1 var(--hand);
+}
+.rail .sectionNav,
+.railTools {
+  border-color: #d1cfc4;
+}
+.unitlist button,
+.rail .sectionNav button {
+  color: #36372f;
+  isolation: isolate;
+  position: relative;
+}
+.unitlist .unitIndex {
+  font: 600 17px/1 var(--hand);
+  color: #514f43;
+}
+.unitlist .selected,
+.rail .sectionNav button.active {
+  background: none;
+  color: var(--ink);
+}
+.unitlist button:not(.selected):hover,
+.rail .sectionNav button:not(.active):hover {
+  background: var(--wash);
+  color: var(--ink);
+}
+.rail .sectionNav button small {
+  background: #edece3;
+  color: #424335;
+  border-radius: 5px;
+}
+.rail .sectionNav button.active small {
+  background: var(--pale);
+}
+.unitlist .selected:before,
+.rail .sectionNav button.active:before,
+.barBody nav .active:after,
+.courseEn:before,
+.toggle .on:before,
+.topicNo:before,
+.hub strong:before,
+.pager button.on:before,
+.sheetbody h2:after,
+.pickBox > .pair > b:before,
+.zUnits button[aria-pressed="true"] b:before {
+  content: "";
+  position: absolute;
+  background: var(--hi);
+  clip-path: var(--mark);
+  inset: 6% 0;
+  transform: rotate(-1.1deg);
+  z-index: -1;
+  pointer-events: none;
+}
+.unitlist .selected:before,
+.rail .sectionNav button.active:before {
+  inset: 9% 1% 8% -1%;
+}
+.meter {
+  background: conic-gradient(#1b1d15 var(--part), #cccbc0 var(--part));
+  border-radius: var(--edge);
+}
+.meter:before {
+  background: var(--paper);
+}
+.selected .meter {
+  background: conic-gradient(#1b1d15 var(--part), var(--edge-ink) var(--part));
+}
+.selected .meter:before {
+  background: var(--hi);
+}
+.rail .selected .unitIndex {
+  color: black;
+}
+.track {
+  background: #e6e4d9;
+  border-radius: 6px 4px 5px 8px;
+}
+.track div {
+  background: #282a22;
+}
+.saved i {
+  box-shadow: none;
+}
+.railBottom .text,
+.under .text {
+  text-decoration: underline;
+  text-decoration-color: var(--pressed);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 2px;
+}
+.topLine {
+  background: var(--paper);
+  border-color: #deddd4;
+}
+.barBody nav button {
+  isolation: isolate;
+  color: #4a4b46;
+}
+.barBody nav .active:after {
+  height: 13px;
+  inset: auto -6px calc(50% - 12px) -5px;
+  border-radius: 0;
+}
+.barBody nav button.active,
+.barBody nav button:hover {
+  color: #121310;
+}
+.findTopic {
+  color: #62635c;
+  box-shadow: none;
+  border: 1.2px solid #b7b7a9;
+  background: transparent;
+}
+.findTopic kbd {
+  border-color: #deddd3;
+  color: #59594e;
+  background: #f5f4ee;
+}
+.primary,
+.qentry {
+  background: #20201c;
+  color: white;
+  box-shadow: 2px 2px 0 #b5b39f;
+  border-radius: 8px 10px 7px 9px / 7px 8px 7px 8px;
+}
+.primary:enabled:hover,
+.qentry button:enabled:hover {
+  background: #373830;
+  color: #fff;
+  filter: none;
+  box-shadow: 2px 2px 0 #999886;
+}
+
+/* 标题居中，两边留给页边插图。 */
+
+.stage {
+  padding-top: 13px;
+}
+.cover {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.64fr) minmax(0, 1fr);
+  position: relative;
+  min-height: clamp(152px, 18.5vh, 188px);
+  margin: 0 0 14px;
+  padding: 0;
+  overflow: visible;
+  background: none;
+  color: var(--ink);
+  border-radius: 0;
+  box-shadow: none;
+}
+.cover:after {
+  display: none;
+}
+.engraving {
+  position: relative;
+  inset: auto;
+  z-index: 0;
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  height: clamp(152px, 18.5vh, 188px);
+  mask-image: none;
+  -webkit-mask-image: none;
+  opacity: 1;
+  font-family: var(--hand);
+  font-weight: 540;
+  overflow: visible;
+}
+.skLeft {
+  transform: rotate(-2deg);
+}
+.skRight {
+  transform: rotate(1.7deg);
+}
+.engraving text {
+  letter-spacing: 0.12px;
+}
+.coverCopy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding-block: 10px;
+}
+.cover h1 {
+  font-size: 17px;
+  line-height: 1.3;
+  margin: 0;
+}
+.courseTitle {
+  letter-spacing: 0.2px;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 650;
+  gap: 7px;
+  line-height: 1.44;
+  text-shadow: none;
+}
+.courseTitle svg {
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid #888877;
+  padding: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--edge);
+}
+.courseTitle:hover svg {
+  background: var(--hi);
+  border-color: var(--ink);
+}
+.courseEn {
+  width: 100%;
+  max-width: 100%;
+  color: #13140f;
+  line-height: 0;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  justify-content: center;
+  transform: rotate(-1.55deg);
+  text-shadow: none;
+}
+.scriptTitle {
+  display: block;
+  width: 91%;
+  height: auto;
+  max-height: clamp(59px, 7.8vh, 90px);
+  overflow: visible;
+}
+.courseEn:before {
+  inset: auto 6% 8% 5%;
+  height: 35%;
+  transform: rotate(0.55deg);
+}
+.courseFacts {
+  justify-content: center;
+  align-items: center;
+  color: #474842;
+  font-size: 12px;
+  row-gap: 4px;
+  line-height: 1.38;
+  text-shadow: none;
+}
+.courseFacts span {
+  gap: 4px;
+  white-space: nowrap;
+  align-items: baseline;
+}
+.courseFacts b {
+  color: var(--ink);
+  font: 600 16px/1.2 var(--hand);
+}
+.courseFacts span + span {
+  margin-left: 11px;
+  padding-left: 12px;
+}
+.courseFacts span + span:before {
+  background: #88897c;
+  border-radius: 50%;
+  height: 3px;
+  width: 3px;
+  top: 50%;
+}
+.extraBar {
+  color: #44443b;
+}

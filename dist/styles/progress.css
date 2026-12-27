@@ -1,0 +1,566 @@
+/* 掌握概览、等级、笔记、详情侧栏和对话框。 */
+
+.listwrap {
+  padding: 5px 24px 18px;
+}
+.listwrap h3,
+.subsec h3,
+.history h3 {
+  margin: 18px 0 9px;
+}
+.line,
+.objective {
+  display: flex;
+  width: 100%;
+  border-bottom: 1px solid #eaf0f7;
+  text-align: left;
+  gap: 13px;
+  padding: 15px 6px;
+  justify-content: flex-start;
+}
+.line:last-child,
+.objective:last-child {
+  border: none;
+}
+.linebody,
+.line > b {
+  flex: 1;
+  min-width: 0;
+}
+.linebody small,
+.linebody b,
+.pdf small {
+  display: block;
+}
+.linebody b {
+  font-size: 14px;
+  line-height: 1.55;
+}
+.linebody small {
+  margin-top: 3px;
+  overflow-wrap: anywhere;
+}
+.code {
+  white-space: nowrap;
+}
+.line > svg,
+.objective > svg {
+  color: #9eabc0;
+}
+.blank {
+  text-align: center;
+  padding: 75px 20px;
+}
+.blank > svg {
+  color: #9baecb;
+}
+.blank h3 {
+  justify-content: center;
+}
+.blank button {
+  margin-top: 18px;
+}
+.lock {
+  overflow: hidden;
+}
+.veil {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: #1124434a;
+  backdrop-filter: blur(2px);
+}
+#dialog .veil {
+  z-index: 30;
+}
+.center {
+  position: fixed;
+  inset: 0;
+  z-index: 31;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  padding: 16px;
+}
+.modal {
+  width: min(500px, 100%);
+  max-height: 88vh;
+  max-height: 90dvh;
+  overflow: auto;
+  pointer-events: auto;
+  padding: 23px 26px 26px;
+  box-shadow: 0 18px 70px #13234133;
+  animation: rise 0.15s ease-out;
+  min-width: 0;
+}
+.modal.wide {
+  width: min(710px, 100%);
+}
+.modalhead {
+  margin-bottom: 18px;
+  gap: 10px;
+}
+.modal p {
+  margin: 10px 0 15px;
+}
+.modal p:last-child {
+  margin-bottom: 0;
+}
+.modal .pair {
+  gap: 12px;
+}
+.modal .pair span {
+  font-size: 13px;
+}
+.modal .line {
+  padding: 11px 4px;
+}
+.actions,
+.chips {
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 12px;
+}
+.coursegrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.coursegrid button {
+  border: 1px solid var(--stroke);
+  border-radius: 13px;
+  padding: 14px 11px;
+  gap: 11px;
+  text-align: left;
+  justify-content: flex-start;
+}
+.coursegrid .linebody small {
+  font-size: 11px;
+  line-height: 1.4;
+}
+.coursegrid .linebody b {
+  font-size: 15px;
+}
+.coursegrid .symbol {
+  width: 39px;
+  height: 39px;
+}
+.coursegrid .chosen {
+  border-color: #b6cbff;
+}
+.rubric {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--stroke);
+  line-height: 1.58;
+}
+.rubric b {
+  min-width: 111px;
+}
+.rubric span {
+  color: #52637a;
+}
+.sheet {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: min(522px, 100vw);
+  z-index: 11;
+  overflow: auto;
+  background: white;
+  box-shadow: -8px 0 50px #162c541c;
+  animation: show 0.2s ease-out;
+  overscroll-behavior: contain;
+}
+.sheetbar {
+  position: sticky;
+  background: #fffffff7;
+  backdrop-filter: blur(12px);
+  z-index: 2;
+}
+.sheetbar {
+  top: 0;
+  padding: 13px 20px 12px 25px;
+  border-bottom: 1px solid #e8edf4;
+  color: #64758d;
+  font-size: 13px;
+}
+.sheetbody {
+  padding: 24px 26px max(27px, env(safe-area-inset-bottom));
+}
+.sheetbody h2 {
+  font-weight: 680;
+  font-size: 23px;
+  line-height: 1.45;
+  margin-top: 6px;
+  letter-spacing: -0.35px;
+  overflow-wrap: anywhere;
+}
+.sheetbody .en {
+  margin: 3px 0 26px;
+  font-size: 13px;
+}
+.sheetbody .status {
+  font-size: 12px;
+}
+
+/* 跨课程同步和关联技能 */
+.bridge {
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+  margin-top: 12px;
+  background: #f5f8fc;
+  border-radius: 9px;
+  gap: 7px;
+  font-size: 12px;
+  color: #66768e;
+  line-height: 1.6;
+}
+.bridge span {
+  flex: 1;
+}
+.levels {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  margin: 13px 0 9px;
+}
+.levels button {
+  border: 1px solid #e1e7f1;
+  background: white;
+  border-radius: 10px;
+  padding: 10px 1px;
+  gap: 4px;
+  flex-direction: column;
+}
+.levels button:hover,
+.levels .active {
+  background: #f0f5ff;
+  border-color: #789bff;
+}
+.levels .active {
+  box-shadow: inset 0 0 0 1px #5784f7;
+}
+.levels b {
+  font-size: 16px;
+  color: var(--tone);
+}
+.levels small {
+  font-size: 11px;
+  letter-spacing: -0.2px;
+}
+.fine .text {
+  font-size: 12px;
+}
+.insight {
+  margin-top: 23px;
+  background: #f2f6ff;
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px solid #e0e9ff;
+}
+.insight h3 {
+  color: #264fba;
+  font-size: 15px;
+}
+.insight p {
+  color: #324869;
+  line-height: 1.85;
+  margin-top: 9px;
+  overflow-wrap: anywhere;
+}
+.insight .pdf {
+  border-top: 1px solid #dce6fb;
+  padding-top: 13px;
+  margin-top: 13px;
+  font-weight: 600;
+  font-size: 13px;
+}
+.pdf small {
+  font-weight: 400;
+  margin-top: 4px;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.subsec {
+  margin-top: 20px;
+  padding-top: 19px;
+  border-top: 1px solid #e7ecf4;
+}
+.insight + .subsec {
+  border: none;
+  padding-top: 2px;
+}
+.subsec h3 {
+  margin: 0 0 8px;
+}
+.objective {
+  padding: 10px 0;
+  line-height: 1.7;
+  gap: 8px;
+}
+.objective > span:first-child {
+  flex: 1;
+}
+.objective small {
+  font-weight: 650;
+  color: var(--blue);
+  display: block;
+  margin-bottom: 3px;
+}
+.subsec .line {
+  padding: 11px 0;
+  gap: 9px;
+}
+.chips .light {
+  min-height: 34px;
+  font-size: 12px;
+  padding: 0 10px;
+  font-weight: 500;
+  white-space: normal;
+}
+
+/* 表单和搜索结果 */
+.error {
+  color: #bf3b3b;
+  font-size: 13px;
+}
+.error:empty {
+  display: none;
+}
+input,
+textarea {
+  width: 100%;
+  padding: 12px 13px;
+  border-radius: 10px;
+  border: 1px solid #d8e1ee;
+  outline: none;
+  line-height: 1.65;
+  background: #fbfcfe;
+  font-size: 14px;
+}
+input:focus,
+textarea:focus {
+  border-color: #709bff;
+  box-shadow: 0 0 0 3px #3064f111;
+}
+textarea {
+  resize: vertical;
+  display: block;
+}
+#findrows {
+  max-height: 51vh;
+  overflow: auto;
+}
+#toast {
+  position: fixed;
+  z-index: 100;
+  bottom: 32px;
+  left: 50%;
+  background: #192a46;
+  color: #fff;
+  opacity: 0;
+  pointer-events: none;
+  padding: 12px 20px;
+  border-radius: 11px;
+  transform: translate(-50%, 16px);
+  transition: all 0.2s;
+  width: max-content;
+  max-width: 87vw;
+  font-size: 13px;
+  box-shadow: 0 6px 28px #1c325633;
+}
+#toast.on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+@keyframes show {
+  from {
+    transform: translateX(30px);
+    opacity: 0.65;
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(10px);
+    opacity: 0.5;
+  }
+}
+@media (max-width: 740px) {
+  .eyebrow {
+    font-size: 10px;
+  }
+  .primary,
+  .light {
+    min-height: 38px;
+    font-size: 13px;
+  }
+  .coursegrid {
+    grid-template-columns: 1fr;
+  }
+  .modal {
+    padding: 18px;
+  }
+  .coursegrid button {
+    padding: 9px 12px;
+  }
+  .modalhead h2 {
+    font-size: 18px;
+  }
+  .paneltop {
+    padding: 15px;
+    flex-wrap: wrap;
+  }
+  .paneltop p {
+    font-size: 11px;
+  }
+  .paneltop h2 {
+    font-size: 17px;
+  }
+  .listwrap {
+    padding: 4px 11px;
+  }
+  .line {
+    gap: 8px;
+  }
+  .line .linebody b {
+    font-size: 13px;
+  }
+  .line > svg {
+    display: none;
+  }
+  .sheetbody {
+    padding: 19px 16px max(19px, env(safe-area-inset-bottom));
+  }
+  .sheetbody h2 {
+    font-size: 20px;
+  }
+  .levels {
+    gap: 4px;
+  }
+  .levels small {
+    font-size: 10px;
+  }
+
+  .sheetbody .status {
+    font-size: 11px;
+  }
+  .insight {
+    padding: 14px;
+  }
+  .sheetbar {
+    padding: 10px 14px;
+  }
+  .center {
+    padding: 11px;
+  }
+  .rubric b {
+    min-width: 99px;
+  }
+  .insight .text {
+    font-size: 12px;
+  }
+  .actions button,
+  .actions a {
+    padding: 0 12px;
+  }
+}
+@media (max-width: 390px) {
+  .levels small {
+    font-size: 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin: 14px 0 18px;
+}
+.filter button {
+  font-size: 12px;
+  border: 1px solid var(--stroke);
+  border-radius: 9px;
+  padding: 6px 10px;
+  color: #62718a;
+}
+.filter button.chosen,
+.filter button:hover {
+  background: #f2f6ff;
+  border-color: #a5bffa;
+  color: var(--blue);
+}
+.filter i {
+  background: var(--tone);
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+}
+.filter button:first-child i {
+  display: none;
+}
+.summaryrow {
+  border-bottom: 1px solid var(--stroke);
+}
+.summaryrow:last-child {
+  border-bottom: 0;
+}
+.summaryrow summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 18px 4px;
+}
+.summaryrow summary::-webkit-details-marker {
+  display: none;
+}
+.summaryrow summary:hover {
+  color: var(--blue);
+}
+.summaryrow summary > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.summaryrow summary > span:before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(-45deg);
+  margin-right: 4px;
+  flex-shrink: 0;
+}
+.summaryrow[open] summary > span:before {
+  transform: rotate(45deg);
+}
+.summaryrow summary > span small {
+  white-space: nowrap;
+  margin-left: auto;
+}
+.summaryrow .line:last-child {
+  margin-bottom: 12px;
+}
+.breakdown {
+  display: flex;
+  height: 7px;
+  overflow: hidden;
+  margin-top: 10px;
+  border-radius: 8px;
+}
+.breakdown span {
+  display: block;
+}
+.overview .fine {
+  margin: 8px 0;
+}

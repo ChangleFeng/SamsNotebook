@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "checkJs": false
+  },
+  "include": ["dist/js/**/*.js", "dist/data/atlas-data.js"],
+  "exclude": ["dist/assets", "node_modules"]
+}

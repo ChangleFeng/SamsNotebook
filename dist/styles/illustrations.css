@@ -1,0 +1,217 @@
+/* 手绘节点边框、公式和页边插图。 */
+
+.node {
+  position: relative;
+  border-color: transparent;
+  box-shadow: 2px 3px 0 #25241418;
+}
+.node:after {
+  content: "";
+  position: absolute;
+  inset: -5px -6px;
+  pointer-events: none;
+  background: url("./icons/topic-border.svg") center/100% 100% no-repeat;
+}
+.node:hover,
+.node:focus-visible {
+  border-color: transparent;
+}
+.port {
+  z-index: 1;
+}
+.slot:nth-of-type(even) .node:after {
+  transform: rotate(180deg);
+}
+.slot:nth-of-type(3n) .node:after {
+  transform: scaleX(-1);
+}
+.hub .coreLabel svg {
+  stroke-width: 2;
+}
+@media (max-width: 740px) {
+  .node:after {
+    inset: -5px -6px;
+  }
+}
+
+.marginPair {
+  display: contents;
+  pointer-events: none;
+}
+.inkMath sub {
+  font: inherit;
+  font-size: 0.65em;
+  line-height: 0;
+  vertical-align: -0.28em;
+}
+
+/* 页边插图不拦截点击、悬停或键盘操作。 */
+
+.marginStudent,
+.mapMascot,
+.mapEquation,
+.mapEquation *,
+.mapMascot *,
+.marginStudent * {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.engraving {
+  pointer-events: none;
+}
+.diagram {
+  --hubRadius: clamp(74px, 8.5cqw, 97px);
+}
+.mapMascot,
+.mapEquation {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #1f201b;
+}
+.mapMascot {
+  z-index: 1;
+  bottom: calc(50% + var(--hubRadius) - 10px);
+  height: clamp(76px, 9.4cqw, 114px);
+  max-height: calc(50% - var(--hubRadius) - 1px);
+  width: auto;
+  aspect-ratio: 110/86;
+  display: block;
+}
+.mapEquation {
+  top: calc(50% + var(--hubRadius) + 10px);
+  width: 31%;
+  height: calc(50% - var(--hubRadius) - 19px);
+  display: grid;
+  place-items: center;
+  font: 600 clamp(22px, 2.45cqw, 30px)/1.1 var(--hand);
+  letter-spacing: 0.1px;
+  white-space: nowrap;
+}
+.mapEquation.medium {
+  font-size: clamp(17px, 2.05cqw, 26px);
+}
+.mapEquation.compact {
+  font-size: clamp(14.5px, 1.77cqw, 22px);
+}
+.inkMath {
+  display: inline-block;
+  position: relative;
+  isolation: isolate;
+  transform: rotate(-3.5deg);
+  padding: 2px 4px 7px;
+}
+.inkMath:before,
+.inkMath:after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  bottom: 4px;
+  left: -2%;
+  width: 104%;
+  height: 9px;
+  clip-path: var(--mark);
+  transform: rotate(1.4deg);
+  background: var(--hi);
+}
+.inkMath:after {
+  background: #303029;
+  left: 18%;
+  width: 84%;
+  height: 1.6px;
+  bottom: 2px;
+  border-radius: 50%;
+  clip-path: none;
+  transform: rotate(-0.6deg);
+}
+.inkRatio,
+.inkLimit {
+  vertical-align: middle;
+  display: inline-flex;
+  flex-direction: column;
+  text-align: center;
+  line-height: 1.05;
+  position: relative;
+  bottom: 0.05em;
+}
+.inkRatio {
+  font-size: 0.91em;
+}
+.inkRatio > span {
+  padding: 1px 4px 2px;
+}
+.inkRatio > span:first-child {
+  border-bottom: 1.7px solid currentColor;
+}
+.inkRatio > span + span {
+  padding-top: 2px;
+}
+.inkLimit small {
+  font: 600 0.6em/1.15 var(--hand);
+  color: inherit;
+}
+@media (max-width: 740px) {
+  .diagram,
+  .mapFocus .diagram {
+    padding-top: 78px;
+  }
+  .diagram:before {
+    top: 122px;
+  }
+  .marginPair {
+    position: absolute;
+    inset: 6px 4px auto;
+    height: 63px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(14px, 5vw, 33px);
+  }
+  .mapMascot {
+    position: static;
+    transform: none;
+    height: 62px;
+    width: 78px;
+    max-height: none;
+    flex: none;
+  }
+  .mapEquation {
+    position: static;
+    transform: none;
+    padding-inline: 6px;
+    width: auto;
+    height: 61px;
+    font-size: 21px;
+  }
+  .mapEquation.medium {
+    font-size: 17px;
+  }
+  .mapEquation.compact {
+    font-size: 14px;
+  }
+  .inkMath {
+    padding-bottom: 6px;
+  }
+  .inkMath:before {
+    height: 7px;
+  }
+  .mapEquation .inkRatio {
+    font-size: 0.83em;
+  }
+}
+@media (max-width: 399px) {
+  .mapMascot {
+    height: 56px;
+    width: 69px;
+  }
+  .mapEquation {
+    font-size: 19px;
+  }
+  .mapEquation.medium {
+    font-size: 16px;
+  }
+  .mapEquation.compact {
+    font-size: 13.5px;
+  }
+}

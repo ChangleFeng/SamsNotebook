@@ -1,0 +1,375 @@
+/* 字体、配色、按钮和通用卡片。各门课的主题色见 theme.css。 */
+
+* {
+  box-sizing: border-box;
+}
+html {
+  background: #fff;
+  --ink: #192942;
+  --sub: #697891;
+  --muted: #8794a8;
+  --stroke: #e1e7f0;
+  --blue: #305ee8;
+  --pale: #edf3ff;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Microsoft YaHei", system-ui,
+    sans-serif;
+  color: var(--ink);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+body,
+h2,
+h3,
+p {
+  margin: 0;
+}
+body {
+  min-height: 100vh;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  line-height: 1.45;
+  transition:
+    color 0.15s,
+    background 0.15s,
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+a {
+  text-decoration: none;
+  color: var(--blue);
+}
+a:hover {
+  text-decoration: underline;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #6a93fa;
+  outline-offset: 2px;
+}
+svg,
+i {
+  flex-shrink: 0;
+}
+h2,
+h3,
+strong,
+b {
+  font-weight: 650;
+}
+h2 {
+  font-size: 21px;
+  line-height: 1.42;
+  letter-spacing: -0.45px;
+}
+h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+p {
+  color: var(--sub);
+  line-height: 1.75;
+}
+small,
+.fine {
+  font-size: 12px;
+  color: var(--sub);
+  line-height: 1.55;
+}
+em {
+  font-style: normal;
+  color: #a6b1c1;
+  margin: 0 9px;
+}
+.text {
+  color: var(--blue);
+  font-weight: 550;
+  font-size: 13px;
+  gap: 4px;
+}
+.text:hover {
+  color: #183bb5;
+}
+.primary,
+.light,
+.search {
+  border-radius: 10px;
+  padding: 0 16px;
+  min-height: 41px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.primary {
+  color: white;
+  background: linear-gradient(125deg, #406fff, #305be3);
+  box-shadow:
+    0 3px 6px #2456d91c,
+    inset 0 1px 0 #ffffff26;
+}
+.primary:enabled:hover {
+  filter: brightness(0.96);
+  box-shadow: 0 5px 12px #214bbe33;
+}
+.light,
+.search {
+  background: #fff;
+  border: 1px solid #dbe2ed;
+  box-shadow: 0 2px 4px #1a396005;
+}
+.light:enabled:hover,
+.search:enabled:hover,
+.light.selected {
+  color: var(--blue);
+  border-color: #bcd0ff;
+  background: #f5f8ff;
+}
+.square {
+  width: 33px;
+  height: 33px;
+  color: var(--sub);
+  border-radius: 9px;
+}
+.square:hover {
+  background: #f0f3f8;
+  color: var(--ink);
+}
+.pair,
+.sheetbar,
+.modalhead,
+.actions,
+.under,
+.legend,
+.toggle,
+.chips,
+.paneltop {
+  display: flex;
+  align-items: center;
+}
+.pair,
+.sheetbar,
+.modalhead,
+.under,
+.paneltop {
+  justify-content: space-between;
+}
+.symbol {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+/* 自动保存状态 */
+.saved {
+  font-size: 12px;
+  color: var(--sub);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.saved i,
+.legend i,
+.status i,
+.skills h3 i {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tone, #20ac82);
+}
+.saved i {
+  box-shadow: 0 0 0 3px #e9f8f3;
+}
+.saved.warn i {
+  background: #e39528;
+  box-shadow: none;
+}
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  color: #5270b8;
+  letter-spacing: 1.45px;
+}
+.card {
+  background: white;
+  border: 1px solid var(--stroke);
+  border-radius: 18px;
+  box-shadow:
+    0 4px 12px #203c7404,
+    0 1px 3px #20466704;
+}
+.unitlist button:hover,
+.line:hover,
+.objective:hover,
+.coursegrid button:hover {
+  background: #f6f8fc;
+}
+.unitlist .selected,
+.coursegrid .chosen {
+  color: var(--blue);
+  background: #eef4ff;
+  border-color: #d9e5ff;
+}
+.symbol {
+  width: 36px;
+  height: 36px;
+  background: color-mix(in srgb, var(--tone) 10%, white);
+  color: var(--tone);
+  border-radius: 10px;
+}
+.content {
+  min-width: 0;
+}
+.panel {
+  overflow: hidden;
+}
+.paneltop {
+  padding: 21px 25px;
+  min-height: 93px;
+  gap: 12px;
+  border-bottom: 1px solid var(--stroke);
+}
+.paneltop p {
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+/* 视图切换 */
+.toggle {
+  background: #f0f3f8;
+  border-radius: 10px;
+  padding: 4px;
+  flex-shrink: 0;
+}
+.toggle button {
+  color: #728097;
+  font-size: 13px;
+  min-height: 30px;
+  padding: 0 13px;
+  gap: 6px;
+  border-radius: 7px;
+}
+.toggle .on,
+.pager .on {
+  background: white;
+  color: var(--blue);
+  font-weight: 600;
+  box-shadow: 0 1px 5px #1929521a;
+}
+.toggle button:hover {
+  color: var(--blue);
+}
+.idtag,
+.code {
+  display: inline-flex;
+  align-items: center;
+  background: color-mix(in srgb, var(--tone, #315ee8) 9%, white);
+  color: var(--tone, #315ee8);
+  font-size: 12px;
+  font-weight: 670;
+  padding: 3px 8px;
+  border-radius: 6px;
+  line-height: 1.35;
+}
+
+/* 等级标签和图例 */
+.status {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  color: var(--tone);
+  gap: 5px;
+  background: color-mix(in srgb, var(--tone) 9%, white);
+  font-weight: 650;
+  padding: 4px 8px;
+  line-height: 1.35;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+.status.empty {
+  color: #7a889d;
+  background: #f3f5f9;
+  font-weight: 450;
+}
+.status i {
+  width: 6px;
+  height: 6px;
+}
+.status.empty i {
+  background: white;
+  box-shadow: 0 0 0 1px #91a0b7;
+}
+.legend {
+  padding: 19px 22px;
+  gap: 12px 19px;
+  border-top: 1px solid var(--stroke);
+  color: #63738b;
+  font-size: 12px;
+  flex-wrap: wrap;
+}
+.legend span,
+.under span,
+.chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.legend > b {
+  color: var(--ink);
+  font-size: 13px;
+}
+.legend .text {
+  margin-left: auto;
+  color: var(--sub);
+}
+.under {
+  font-size: 12px;
+  color: #7d8aa0;
+  margin: 15px 3px 0;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.under .text {
+  font-size: 12px;
+}
+.pager {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 0 17px;
+}
+.pager button {
+  color: #617492;
+  background: #fff;
+  border: 1px solid #d9e3f6;
+  font-size: 12px;
+  border-radius: 8px;
+  padding: 5px 12px;
+}
+.pager .on {
+  background: var(--pale);
+  color: var(--blue);
+  border-color: #aac0ff;
+}

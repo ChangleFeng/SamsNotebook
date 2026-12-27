@@ -1,0 +1,433 @@
+/* 组卷页的悬停效果、窄屏布局、难度说明和长题干筛选。 */
+
+@media (hover: hover) {
+  .pkCard:hover {
+    border-color: var(--ink);
+    box-shadow: 2px 2px 0 #25261f;
+  }
+  .pkThumb:is(:hover, :focus-visible) .pkMagnify {
+    opacity: 1;
+    transform: none;
+  }
+  .pkThumb:hover img {
+    transform: scale(1.025);
+  }
+  :is(.pkLaunch, .pkMore, .pkSquare, .pkAdd, .pkExport, .pkZoomBtn):enabled:hover {
+    transform: translateY(-2px);
+    box-shadow: 2px 3px 0 #25251e;
+  }
+  .pkReorder button:hover,
+  .pkTabs button:hover {
+    color: #10110e;
+    background: var(--pk-faint);
+  }
+}
+@media (hover: none) {
+  .pkMagnify {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 小屏幕下的导航、筛选和组卷 */
+@media (min-width: 1001px) and (max-width: 1450px) {
+  .barBody:has([data-id="compose"]) nav {
+    gap: clamp(12px, 1.25vw, 18px);
+  }
+  .barBody:has([data-id="compose"]) .findTopic {
+    width: 36px;
+    min-width: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+  .barBody:has([data-id="compose"]) .findTopic :is(kbd, span) {
+    display: none;
+  }
+}
+@media (min-width: 741px) and (max-width: 1120px) {
+  .barBody:has([data-id="compose"]) nav svg {
+    display: none;
+  }
+  .barBody:has([data-id="compose"]) nav {
+    gap: 12px;
+  }
+}
+@media (max-width: 1240px) {
+  .pkGrid {
+    grid-template-columns: repeat(auto-fill, minmax(min(265px, 100%), 1fr));
+  }
+  .pkFilters {
+    gap: 8px;
+  }
+  .pkHero {
+    gap: 14px;
+  }
+  .pkTop {
+    gap: 10px;
+  }
+  .pkDock {
+    gap: 12px;
+  }
+  .pkTitle > span {
+    font-size: 13px;
+  }
+}
+@media (max-width: 860px) {
+  .pkTop,
+  .pkHero,
+  .pkFind {
+    flex-wrap: wrap;
+  }
+  .pkFind,
+  .pkHero {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .pkFind label {
+    flex: 1;
+  }
+  .pkTitle h2 {
+    font-size: 22px;
+  }
+  .pkGrid {
+    gap: 12px;
+  }
+  .pkStudio {
+    padding-top: 9px;
+  }
+  .pkDock {
+    gap: 10px;
+    padding: 10px 12px;
+  }
+  .pkSummary {
+    gap: 9px;
+  }
+  .pkFilters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 13px 0;
+  }
+  .pkInfo {
+    max-height: 16dvh;
+    overflow: auto;
+  }
+}
+@media (max-width: 740px) {
+  .barBody:has([data-id="compose"]) nav {
+    gap: 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .barBody:has([data-id="compose"]) nav button {
+    flex: none;
+  }
+  .bankTitle > div {
+    flex-wrap: wrap;
+  }
+  .pkLaunch {
+    padding: 0 9px;
+    min-height: 33px;
+  }
+  .pkTabs button {
+    font-size: 12px;
+    min-height: 28px;
+    padding: 0 8px;
+  }
+  .pkDock {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    padding: 9px 11px;
+    bottom: calc(6px + env(safe-area-inset-bottom));
+  }
+  .pkDock:has([data-act="pkStop"]) {
+    grid-template-columns: 1fr auto auto;
+  }
+  .pkName {
+    grid-column: 1/-1;
+    grid-row: 1;
+    max-width: none;
+    width: 100%;
+    height: 34px;
+  }
+  .pkCountBtn {
+    gap: 6px;
+  }
+  .pkCountBtn b {
+    font-size: 14px;
+  }
+  .pkCountBtn small {
+    font-size: 10.5px;
+  }
+  .pkCountBtn svg {
+    display: none;
+  }
+  .pkExport {
+    font-size: 13px;
+    min-height: 37px;
+    padding: 0 10px;
+  }
+  .pkTools {
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .pkToolsEnd {
+    gap: 6px;
+  }
+  .pkControls {
+    padding: 11px 10px;
+    gap: 6px;
+  }
+  .pkZoomBtn span {
+    display: none;
+  }
+  .pkZoomBtn {
+    padding: 0 8px;
+  }
+  .pkFull {
+    padding: 6px;
+  }
+  .pkFull > button {
+    padding: 8px;
+  }
+  .pkFind input,
+  .pkName input,
+  .pkMethodFind input {
+    font-size: 16px;
+  }
+}
+@media (max-width: 590px) {
+  .pkFilters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pkField:not(.pkF-sort) {
+    flex: 1 1 42%;
+  }
+  .pkF-method {
+    min-width: 100%;
+    order: 1;
+  }
+  .pkField > span {
+    font-size: 11px;
+  }
+  .pkField {
+    gap: 3px;
+  }
+  .pkToolsEnd {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .pkTop .pkFind {
+    gap: 8px;
+  }
+  .pkMore {
+    padding: 0 9px;
+  }
+  .pkThumb {
+    height: 165px;
+  }
+  .pkCaption {
+    padding: 9px 12px;
+  }
+  .pkTabs {
+    margin-left: auto;
+  }
+  .pkHero {
+    gap: 6px;
+  }
+  .pkTitle {
+    gap: 7px;
+  }
+  .pkPreviewModal .modalhead h2 {
+    font-size: 16px;
+  }
+  .pkSummary .pkText {
+    font-size: 12px;
+  }
+  .pkControls .pkAdd {
+    padding: 0 10px;
+  }
+  .pkControls {
+    gap: 6px;
+  }
+  .pkDock .pkExport {
+    padding: 0 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkCard,
+  .pkThumb img,
+  .pkMagnify {
+    transition: none !important;
+  }
+}
+
+/* 难度说明 */
+.pkPreviewModal details.ratingDetails {
+  margin: 0 20px 10px;
+  padding: 0;
+  border: 0;
+  max-height: 20dvh;
+  overflow: auto;
+  flex-shrink: 0;
+  line-height: 1.55;
+  color: var(--sub);
+  font-size: 13px;
+}
+.pkPreviewModal details.ratingDetails summary {
+  cursor: pointer;
+  width: fit-content;
+  font-weight: 620;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--hi);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 2px;
+}
+.ratingDetails div {
+  overflow-wrap: anywhere;
+}
+.ratingDetails small {
+  display: block;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.pkPreviewModal .ratingDetails[open] {
+  padding: 6px 10px;
+  background: var(--pk-faint);
+  border-radius: 6px;
+}
+.pkPreviewModal .ratingDetails[open] summary {
+  margin-bottom: 6px;
+}
+@media (max-height: 520px) {
+  .pkPreviewModal.modal {
+    overflow: auto;
+  }
+  .pkPreviewModal .pkFull {
+    min-height: 100px;
+  }
+  .pkPreviewModal .ratingDetails {
+    max-height: none;
+  }
+}
+
+/* 长题干标签和筛选开关 */
+.longReadTag {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  font-family: inherit;
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 650;
+  line-height: 1.45;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--hi) 38%, white);
+  padding: 1px 7px;
+  margin-right: 7px;
+  border-radius: 5px 3px 6px 4px;
+  box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--hi) 72%, white);
+}
+.pkInfo .longReadTag,
+.paperLabel .longReadTag {
+  margin: 0;
+}
+.pkInfo .readWhy {
+  font-size: 13px;
+  color: var(--ink);
+}
+.pkCaption strong .longReadTag {
+  font-size: 12px;
+  vertical-align: 1px;
+}
+.pkTools:has(.pkLong),
+.pkToolsCount:has(.pkLong) {
+  flex-wrap: wrap;
+}
+.pkLong {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  min-height: 34px;
+  border: 1px solid #bcbeb6;
+  border-radius: 9px 7px 10px 8px;
+  color: var(--ink);
+  background: #fff;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.pkLong .pkLongTick {
+  width: 16px;
+  height: 16px;
+  border: 1.4px solid #85877f;
+  border-radius: 4px;
+  display: inline-grid;
+  place-items: center;
+  background: #fff;
+  color: transparent;
+}
+.pkLong .pkLongTick svg {
+  stroke-width: 3;
+  opacity: 0;
+}
+.pkLong small {
+  padding-left: 7px;
+  border-left: 1px solid #c8cbc3;
+  font-size: 12px;
+  color: #54564f;
+  font-weight: 500;
+}
+.pkLong[aria-pressed="true"] {
+  background: var(--pk-faint);
+  border-color: var(--ink);
+  box-shadow: 1.5px 1.5px 0 var(--ink);
+}
+.pkLong[aria-pressed="true"] .pkLongTick {
+  background: var(--hi);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.pkLong[aria-pressed="true"] .pkLongTick svg {
+  opacity: 1;
+}
+.pkLong:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .pkLong:hover {
+    border-color: var(--ink);
+    background-color: var(--pk-faint);
+  }
+}
+@media (max-width: 1100px) {
+  .pkLong small {
+    display: none;
+  }
+}
+@media (max-width: 590px) {
+  .pkToolsCount:has(.pkLong) {
+    width: 100%;
+    gap: 8px;
+  }
+  .pkToolsCount .pkLong {
+    margin-left: auto;
+    padding: 6px 8px;
+    min-height: 36px;
+  }
+  .pkToolsCount:has(.pkLong) .pkText {
+    padding-left: 8px;
+  }
+}
