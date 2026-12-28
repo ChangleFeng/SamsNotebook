@@ -103,14 +103,6 @@ class QuestionBank {
 
   // 按课程编号整理题库，保留原题的稳定编号。
   static loadBanks() {
-    QuestionBank.byCourse = {
-      csa: App.data.csaBank,
-      ...App.data.physicsBanks,
-      mech: App.data,
-      stats: App.data.statsBank,
-      csp: App.data.cspBank,
-      geo: App.data.geoBank,
-      bc: App.data.bcBank,
-    };
+    QuestionBank.byCourse = Object.fromEntries(Object.keys(App.data.banks).map(id => [id, null]));
   }
 }

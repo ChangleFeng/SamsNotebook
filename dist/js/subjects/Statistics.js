@@ -348,20 +348,20 @@ class Statistics {
       return Language.english
         ? '<p class="answerNote">Questions from older courses don’t change your level for the current course.</p>'
         : '<p class="answerNote">旧纲题不计入当前知识地图的掌握等级。</p>';
-    const record = ReviewLog.reviewLog().findLast((e) => e.ref === q.id);
+    const state = ReviewLog.questionStates().get(q.id), record = state?.last;
     return (
       '<div class="learnTrack" id="learnTrack"><div class="learnTrackInner">' +
       Statistics.markButtons('learnQuestion', q.id, record?.value) +
       (record
-        ? '<small>' +
-          (record.value === 2
-            ? Language.english
-              ? 'Solved on my own'
-              : '已独立完成'
-            : Language.english
-              ? 'Saved for review'
-              : '已加入错题') +
+        ? '<small class="reviewStreak">' +
+          (state.streak != null
+            ? ReviewLog.streakLabel(state.streak)
+            : (Language.english ? 'Solved on my own' : '已独立完成')) +
           '</small>'
+        : '') +
+      (state?.pending
+        ? Dom.button('learnRetry', Language.english ? 'Retry' : '重做原题', 'text', q.id) +
+          ReviewPlan.similarButton(q)
         : '') +
       Dom.button('learnHome', Language.english ? 'Mistakes & review' : '错题与复测', 'text') +
       '</div></div>'

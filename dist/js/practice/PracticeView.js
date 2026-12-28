@@ -260,7 +260,7 @@ class PracticeView {
           (Language.english ? 'Download PDF' : DrawPicker.scopeTitle(s) + ' 试卷 PDF'),
         'light',
       ) +
-      (s
+      (s && !s.offline
         ? Dom.button(
             'repeatSet',
             Dom.icon('shuffle', 16) +

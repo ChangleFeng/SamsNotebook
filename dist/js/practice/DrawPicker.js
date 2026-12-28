@@ -32,6 +32,7 @@ class DrawPicker {
   }
 
   static scopeTitle(s) {
+    if (s?.offline) return Language.english ? 'Offline' : '离线';
     if (
       ViewState.course === 'csa' ||
       ViewState.course === 'geo' ||

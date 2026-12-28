@@ -124,7 +124,7 @@ class CatalogFilters {
     const terms = c.text.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const exact = terms.length === 1 ? QuestionLookup.numLookup(terms[0]) : null;
     const progress = c.status ? ReviewLog.reviewLog() : [];
-    const marked = new Map(progress.map((e) => [e.ref, e.value]));
+    const marked = ReviewLog.marks(progress);
     const qs = QuestionBank.questions
       .filter((q) => {
         if (!QuestionBank.isEligible(q)) return false;

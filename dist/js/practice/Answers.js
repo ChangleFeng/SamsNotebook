@@ -305,6 +305,37 @@ class Answers {
     return header + scope + body;
   }
 
+  // 只在本轮首次揭晓时判分。先锁定题号，防止看过答案再选或更改答案重复计入。
+  static recordChoice(q, session) {
+    if (q.book !== 'M' || !q.topics?.length || session.s.scope.k !== QuestionBank.activeBank) return;
+    const revealed = (session.revealed ??= new Set());
+    if (revealed.has(q.id)) return;
+    revealed.add(q.id);
+    const course = QuestionBank.activeBank;
+    const a = App.data.answers?.[course + '-' + q.id];
+    const chosen = session.picks?.[q.id];
+    const count = q.multiple ? 2 : 1;
+    if (!Array.isArray(chosen) || chosen.length !== count ||
+        new Set(chosen).size !== count || chosen.some(v => !/^[A-E]$/.test(v)) ||
+        !a || a.noGrade || a.inferred || a.handwritten || a.explanation?.caution ||
+        q.reference || /不计分|存疑|不判分/.test(q.clarify || '') || (course === 'geo' && !a.url) ||
+        (q.cbNew && !QuestionSources.dualBank()) ||
+        typeof a.answer !== 'string' || !/^[A-E]{1,2}$/.test(a.answer) ||
+        a.answer.length !== count || new Set(a.answer).size !== count ||
+        (a.explanation?.verified && !a.corrected && a.explanation.verified !== a.answer)) return;
+
+    const scope = session.s.scope;
+    const topic = [scope.r?.id, scope.topic].find(id => q.topics.includes(id)) ||
+      q.topics.find(id => id.startsWith((scope.zoneUnit || QuestionBank.primaryUnit(q)) + '.')) ||
+      q.topics[0];
+    ProgressStore.data.scores.push({
+      id: ProgressStore.newId(), time: Date.now(), course, topic, ref: q.id,
+      correct: [...chosen].sort().join('') === [...a.answer].sort().join(''),
+    });
+    ProgressStore.save();
+    if (ViewState.page === 'overview') Insights.setRange(Insights.days);
+  }
+
   static toggleCurrentAnswer() {
     if (
       ViewState.popup !== 'practice' ||
@@ -322,6 +353,7 @@ class Answers {
       panel.dataset.before = String(paper.scrollTop);
       panel.innerHTML =
         Answers.renderAnswer(q) + Statistics.statExplain(q) + Statistics.statTrack(q);
+      Answers.recordChoice(q, PracticeView.session);
       panel.hidden = false;
       Translation.translateNotes(panel);
       panel.scrollTop = 0;

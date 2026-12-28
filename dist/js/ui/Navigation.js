@@ -102,6 +102,7 @@ class Navigation {
       (Language.english ? ' </small>' : ' 项</small>') +
       Dom.externalLink(c.url, Language.english ? 'Course guide' : '官方考纲', 'text') +
       '</div></div>' +
+      Dom.button('offline', Dom.icon('download', 17) + (Language.english ? 'Offline study' : '离线学习'), 'offlineEntry') +
       '<div class="railTools">' +
       Dom.button(
         'manage',
@@ -174,6 +175,7 @@ class Navigation {
         '',
         Language.english ? 'Search topics or skills' : '搜索主题或技能',
       ) +
+      Appearance.button() +
       Language.languageButton() +
       '</div></div></div>'
     );

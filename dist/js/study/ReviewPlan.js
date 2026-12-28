@@ -182,9 +182,12 @@ class ReviewPlan {
             'days. If you guessed or needed a hint, try again tomorrow. You decide when to change your level.</p>'
           : '<p class="learnHelp">优先复测到期错题，再看低等级和未测主题。核对后按实际情况记录，独立完成的间隔依次为 1、3、7、14、30 天。猜对或需要提示，次日再测。等级由你确认。</p>');
     } else if (ReviewPlan.planFilter === 'miss') {
-      body = wrong.size
+      body = (Language.english
+        ? '<p class="learnHelp">Solve the original question independently three times in a row to clear it. A miss or a guess resets the streak. Similar questions are tracked separately.</p>'
+        : '<p class="learnHelp">连续 3 次独立完成同一道原题后移出错题。答错、猜对或使用提示会重新计数。举一反三的练习单独记录。</p>') +
+        (wrong.size
         ? [...wrong.values()]
-            .reverse()
+            .sort((a, b) => b.time - a.time)
             .map((e) => {
               const q = QuestionBank.byId[e.ref],
                 t = Statistics.statLesson(e.topic);
@@ -206,7 +209,10 @@ class ReviewPlan {
                 Dom.escape(Labels.formats[q.book]) +
                 ' · ' +
                 Labels.statLabels[e.value] +
+                ' · ' +
+                ReviewLog.streakLabel(e.streak) +
                 '</small>' +
+                ReviewPlan.similarButton(q) +
                 Dom.button(
                   'open',
                   (Language.english ? 'Review ' : '复习 ') + e.topic,
@@ -231,7 +237,7 @@ class ReviewPlan {
         : Language.english
           ? '<p>Nothing to review yet. After you choose “Show answer”, select “Need more practice” or “Guessed or ' +
             'got help” to save that question here.</p>'
-          : '<p>暂无待重做的原题。练习时点「显示答案」，再选「还不会」或「猜对 / 有提示」，原题就会留在这里。</p>';
+          : '<p>暂无待重做的原题。练习时点「显示答案」，再选「还不会」或「猜对 / 有提示」，原题就会留在这里。</p>');
     } else {
       body =
         '<div class="learnExtra">' +
@@ -326,8 +332,37 @@ class ReviewPlan {
     );
   }
 
+  static similarButton(q) {
+    return Dom.button('learnSimilar', Language.english ? 'Similar question' : '举一反三', 'text', q.id);
+  }
+
+  // 仅从原记录所对应的考点抽取，优先做未练过的同型、同解法、相近难度题。
+  static practiceSimilar(id) {
+    const missed = ReviewLog.latestReview().wrong.get(id), q = QuestionBank.byId[id];
+    if (!missed || !q) return;
+    const topic = Statistics.statLesson(missed.topic);
+    const scope = RandomDraw.scopeFor(topic);
+    scope.qs = scope.qs.filter((candidate) =>
+      !candidate.reference && RandomDraw.family(candidate.id) !== RandomDraw.family(id));
+    if (!scope.qs.length) {
+      Dom.notify(Language.english
+        ? 'No other questions for this topic in the current edition.'
+        : '当前版本中这个考点没有其他可练的原题。');
+      return;
+    }
+    const seen = new Set([...DrawHistory.recent, ...ReviewLog.questionStates().keys()]);
+    const rank = (x) => (x.book !== q.book ? 40 : 0) + (seen.has(x.id) ? 20 : 0) +
+      (x.method !== q.method ? 5 : 0) + Math.abs(x.difficulty - q.difficulty);
+    const next = RandomDraw.shuffled(scope.qs).sort((a, b) => rank(a) - rank(b))[0];
+    scope.label = (Language.english ? 'Similar to ' : '举一反三 · ') + id + ' · ' + scope.label;
+    TopicDetails.open(topic.key, true);
+    return PracticeView.beginPractice(RandomDraw.createDraw(scope, 1, next.book), [], next);
+  }
+
   static learnAction(act, id) {
     if (!QuestionBank.hasBank()) return;
+    if (act === 'learnSimilar') return ReviewPlan.practiceSimilar(id);
+    if (act === 'learnPeriod') return Insights.setRange(id);
     const t = ViewState.selectedRow?.t || ViewState.selectedRow;
     const [ref, val] = String(id || '').split('|');
     if (act === 'learnHome') {
@@ -416,6 +451,15 @@ class ReviewPlan {
                   q.topics.find((id) => id.startsWith(QuestionBank.primaryUnit(q) + '.')) ||
                   q.topics[0],
               );
+      // 每轮练习每题只记录一次，防止连续点击同一个按钮直接移出错题。
+      const marked = (PracticeView.session.marked ??= new Set());
+      if (marked.has(q.id)) {
+        Dom.notify(Language.english
+          ? 'Already recorded. Start a new attempt to mark this question again.'
+          : '本轮已记录，请重新练习这道题后再标记。');
+        return;
+      }
+      marked.add(q.id);
       ReviewLog.saveCheck(target, q.id, val);
       const el = Dom.byId('learnTrack');
       if (el) el.outerHTML = Statistics.statTrack(q);

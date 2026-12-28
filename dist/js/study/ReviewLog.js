@@ -53,22 +53,7 @@ class ReviewLog {
     if (arr === undefined) return [];
     if (!Array.isArray(arr))
       throw Error(Language.english ? 'Can’t read review data' : '复测数据格式错误');
-    const allowed = new Map(
-      (k === 'csa'
-        ? App.data.csaBank.bank
-        : Physics.isPhysicsBank(k)
-          ? App.data.physicsBanks?.[k]?.bank || []
-          : k === 'bc'
-            ? App.data.bcBank.bank
-            : k === 'geo'
-              ? App.data.geoBank.bank
-              : k === 'csp'
-                ? App.data.cspBank.bank
-                : k === 'mech'
-                  ? App.data.bank
-                  : App.data.statsBank.bank
-      ).map((q) => [q.id, q.topics]),
-    );
+    const allowed = App.data.reviewIndex[k];
     return arr.map(({ id, time, topic, ref, value }) => {
       if (k === 'em') {
         if (ref === 'M481' && topic === '11.2') topic = '9.2';
@@ -83,7 +68,7 @@ class ReviewLog {
         typeof topic !== 'string' ||
         !Courses.byKey[k + '-t-' + topic] ||
         typeof ref !== 'string' ||
-        !(['a', 'b'].includes(ref) || allowed.get(ref)?.includes(topic)) ||
+        !(['a', 'b'].includes(ref) || (Object.hasOwn(allowed, ref) && allowed[ref].includes(topic))) ||
         ![0, 1, 2].includes(value)
       )
         throw Error(Language.english ? 'Can’t read this review record' : '复测记录损坏');
@@ -97,11 +82,46 @@ class ReviewLog {
     });
   }
 
+  // 同一道原题独立重做三次后才移出错题。沿用原记录，可从旧备份完整还原。
+  static questionStates(rows = ReviewLog.reviewLog()) {
+    const states = new Map();
+    for (const e of rows) {
+      if (e.ref === 'a' || e.ref === 'b') continue;
+      const previous = states.get(e.ref);
+      if (e.value !== 2) {
+        states.set(e.ref, { last: e, mistake: e, streak: 0, pending: true });
+      } else {
+        const streak = previous?.streak == null ? null : Math.min(3, previous.streak + 1);
+        states.set(e.ref, {
+          last: e,
+          mistake: previous?.mistake,
+          streak,
+          pending: streak != null && streak < 3,
+        });
+      }
+    }
+    return states;
+  }
+
+  // 题库和组卷共用同一复习状态。部分完成的错题仍归入待复测。
+  static marks(rows) {
+    const result = new Map();
+    for (const [ref, s] of ReviewLog.questionStates(rows))
+      result.set(ref, s.pending ? s.mistake.value : 2);
+    return result;
+  }
+
+  static streakLabel(streak) {
+    if (streak === 3) return Language.english ? 'Mastered · 3/3' : '已掌握 · 3/3';
+    return (Language.english ? 'Review streak ' : '连续独立完成 ') + streak + '/3';
+  }
+
   static latestReview() {
     const topics = new Map(),
       wrong = new Map(),
+      rows = ReviewLog.reviewLog(),
       today = ReviewLog.statDay();
-    for (const e of ReviewLog.reviewLog()) {
+    for (const e of rows) {
       const prev = topics.get(e.topic),
         d = ReviewLog.statDay(e.time);
       const step =
@@ -115,14 +135,14 @@ class ReviewLog {
         step,
         due: d + Statistics.statSteps[step],
       });
-      if (!['a', 'b'].includes(e.ref)) {
-        if (e.value === 2) wrong.delete(e.ref);
-        else wrong.set(e.ref, e);
-      }
     }
-    // A correct concept check should not clear a missed original item.
+    // 同一考点的其他原题或概念自测不能消除这道错题。
     const backlog = new Map();
-    for (let e of wrong.values()) {
+    for (const [ref, state] of ReviewLog.questionStates(rows)) {
+      if (!state.pending) continue;
+      // 同一道题可以有多个考点。回到上次错题的考点，按最近重做时间安排复测。
+      const e = { ...state.mistake, time: state.last.time, streak: state.streak };
+      wrong.set(ref, e);
       if (!backlog.has(e.topic)) backlog.set(e.topic, []);
       backlog.get(e.topic).push(e);
       const rec = topics.get(e.topic);
@@ -130,13 +150,7 @@ class ReviewLog {
       rec.step = 0;
     }
     const due = [...topics.values()].filter((e) => e.due <= today);
-    return {
-      today,
-      topics,
-      wrong,
-      backlog,
-      due,
-    };
+    return { today, topics, wrong, backlog, due };
   }
 
   static saveCheck(t, ref, value) {
@@ -150,6 +164,16 @@ class ReviewLog {
     });
     ProgressStore.save();
     const info = ReviewLog.latestReview().topics.get(t.id);
+    const state = ReviewLog.questionStates().get(ref);
+    if (state?.streak != null) {
+      Dom.notify(
+        ReviewLog.streakLabel(state.streak) +
+          (state.pending
+            ? (Language.english ? ' · Retry this question to continue' : ' · 重做原题可继续累计')
+            : (Language.english ? ' · Removed from review' : ' · 已移出错题')),
+      );
+      return;
+    }
     Dom.notify(
       (Language.english ? 'Saved · ' : '已记录 · ') +
         (info.due <= ReviewLog.statDay()

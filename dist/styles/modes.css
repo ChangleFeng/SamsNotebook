@@ -1,0 +1,155 @@
+/* 阅读模式和离线资料 */
+.viewMode {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  flex: none;
+}
+.viewMode:hover, .offlineEntry:hover { background: var(--wash); }
+.offlineEntry {
+  width: 100%;
+  padding: 9px 8px;
+  justify-content: flex-start;
+  border-radius: 8px;
+  font-weight: 550;
+  margin-top: 8px;
+  font-size: 13px;
+}
+.barBody nav { min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.barBody nav button { flex-shrink: 0; }
+.offlineBody { display: grid; gap: 14px; font-size: 14px; }
+.offlineBody .offlineCard { border-radius: 12px; background: var(--wash); padding: 18px; }
+.offlineCard > b { font-size: 16px; }
+.offlineBody .offlineCard p, .offlineBody .offHint { margin: 6px 0 0; color: var(--sub); line-height: 1.6; }
+.offlineCard progress { width: 100%; accent-color: var(--accent-ink); margin-top: 14px; }
+.offlineBody .offButtons, .offRow { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.offlineBody .offButtons { margin-top: 15px; }
+.offlineBody .offRow { justify-content: space-between; }
+.offlineBody h3, .offlineBody [role=status] { margin: 0; font-size: 14px; }
+.offlineBody [role=status]:empty { display: none; }
+.offRow small { display: block; margin: 3px 0; color: var(--sub); }
+.offlineBody .offHint { font-size: 13px; padding-top: 12px; border-top: 1px solid var(--stroke); }
+html[data-loading-bank]::before {
+  content: ''; position: fixed; top: 0; left: 0; height: 3px; width: 100%;
+  background: var(--hi); z-index: 2000; animation: pack-load 1.2s ease-in-out infinite;
+}
+@keyframes pack-load { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) { html[data-loading-bank]::before { animation: none; } }
+@media (max-width: 680px) {
+  .barBody .barActions { gap: 3px; }
+  .barBody .viewMode { width: 32px; }
+}
+
+/* 深色纸面沿用各学科笔色，原题图及打印资料始终保留白底。 */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #14191f;
+  --surface: #1d242e;
+  --lift: #293441;
+  --ink: #f0f3f6;
+  --pen: #e2e7ea;
+  --sub: #bdc8d2;
+  --muted: #a0aebd;
+  --blue: #a3ceff;
+  --stroke: #3c4957;
+  --accent-ink: var(--hi);
+  --edge-ink: color-mix(in srgb, var(--hi), #778690);
+  --pressed: color-mix(in srgb, var(--hi) 65%, var(--paper));
+  --marker: color-mix(in srgb, var(--hi) 32%, var(--paper));
+  --pale: color-mix(in srgb, var(--hi) 22%, var(--paper));
+  --tint: color-mix(in srgb, var(--hi) 15%, var(--paper));
+  --wash: color-mix(in srgb, var(--hi) 11%, var(--paper));
+  --hover: color-mix(in srgb, var(--hi) 20%, var(--paper));
+  background: var(--paper);
+  color: var(--ink);
+  accent-color: var(--hi);
+}
+[data-theme="dark"] :is(.pkStudio,.pkPreviewModal,.pkMethodsModal,.pkLaunch) {
+  --pk-line: var(--stroke); --pk-dark: var(--ink); --pk-faint: var(--wash);
+}
+[data-theme="dark"] :is(.rail,.barBody,.topLine,.stage,.atlasToolbar,.atlasPanel,.paneltop,.sheet,.sheetbar,.pkDock,.paperFoot,.modal,.card) {
+  background: var(--paper); color: var(--ink); border-color: var(--stroke);
+}
+[data-theme="dark"] :is(.card,.pkCard,.node,.picker,.pickBox,.catFind,.languageBtn,.light,.findTopic,.pkMore,
+.pkLaunch,.pkSquare,.pkZoomBtn,.pkName,.pkFind label,.pkMethodFind,.pkField select,.pkMethod,.pkCheck span,
+.pkPages,.pkMagnify,.hub,.qfield select,.qsummary,.qcard,.qfound,.answerPanel,.answerRow,.catKinds button,
+.catPages button,.zUnits button,.sectionNav button,.learnTrack .learnMark button,.qty button,.jumps button,
+.learnBar button,.learnLimit button,.coursegrid button,.rail .chooseCourse,.edTag,.level,.levels button,.rail .sectionNav button small,
+.rail .sectionNav button,.pager button,.modal input,.modal textarea,.sheet textarea,.pkRandom input,
+.modal .picker,.pkLong,.paperScroll,.paperExtra,.qinline,.qmatch,.qnotice,.toggle,.answerChoice.withReason,
+.typePills,.labSwitch,.qsources,.pkTabs,.cspPick button,.calcBox,.calcFilter button,.editionPicker button,.cbStamp,.cbReference,
+.bridge,.insight,.learnToday,.paperFoot .answerToggle,.answerNote,.legend,.code,.idtag,.status.empty,select,textarea,input,kbd) {
+  background-color: var(--surface); border-color: var(--stroke); color: var(--ink); box-shadow: none;
+}
+[data-theme="dark"] :is(.coursegrid button,.rail .chooseCourse,.catFind,.pkFind label,.pkName,.pkMethod,.pkMore,.pkSquare,.pkCard,
+.pkTabs,.catKinds button,.sectionNav button,.catPages button,.qcard,.node,.qsummary,.findTopic,.languageBtn,.levels button,.light) {
+  background-image: none;
+}
+[data-theme="dark"] :is(.railCaption,.railCaption span,.rail .unitIndex,.barBody nav button,.rail .railTitle,
+.rail .sectionNav > b,.rail .sectionNav button small,.pkTabs button,em,.toggle button,.typePills button,.qsources button,.labSwitch button,
+.unitIntro p,.topicMeta,.courseAlias,.linebody small,.pkCaption,.pkText,.courseFacts,.longReadTag,.qfield,.pkField,.paperExtra summary,small) {
+  color: var(--sub);
+}
+[data-theme="dark"] :is(.unitlist button,.barBody nav button,.railTools button,.findTopic,.sectionNav button,
+.qcard,.learnTrack,.topicName,.courseFacts,.sheet,.node,.unitIntro,.picker,.qsummary,.answerPanel,.modal,.pkDock,
+.pkCard,.pkTools,.paperFoot,.levels,.learnBar,.coursegrid,.catFind,.catKinds,.catPages,.catRow,.catFilters,.toggle,.typePills,
+.labSwitch,.qsources,.railBottom,.card) :is(b,strong,h2,h3,h4,label,summary) { color: var(--ink); }
+[data-theme="dark"] :is(.unitlist .selected,.barBody nav button.active,.rail .sectionNav button.active,.pkTabs .on,
+.pkCard .pkReorder button,.courseName,.courseEn,.rail .selected .unitIndex,.topicNo,.node strong,.linebody b,.paperExtra,
+.title,.toggle .on,.qsources .on,.barBody nav button:hover,.mapFocus .focusTool) { color: var(--ink); }
+[data-theme="dark"] :is(.pkTabs .on,.typePills button[aria-pressed=true],.labSwitch button[aria-pressed=true],
+.coursegrid button.chosen,.toggle .on,.pkCard.picked,.catKinds button.active,.pager button.on,
+.rail .chooseCourse:hover,.unitlist button:hover,.coursegrid button:hover,.levels button.active,.line:hover,
+.objective:hover,.zoneQuestion:hover,.light:hover,.pkMore:hover,.pkSquare:hover,.sectionNav button:hover,.filter button.chosen,
+.pkReorder .pkSwap,.catKinds button:hover,.qfield select:focus,.learnLimit .on) {
+  background-color: var(--pale); color: var(--ink); border-color: var(--edge-ink);
+}
+[data-theme="dark"] :is(.unitlist .selected,.rail .sectionNav button.active,.barBody nav .active,.courseEn,
+.toggle .on,.topicNo,.hub strong,.pager button.on,.pickBox > .pair > b,.typePills button[aria-pressed=true],
+.qsources button.on,.labSwitch button[aria-pressed=true],.zUnits button[aria-pressed=true] b)::before,
+[data-theme="dark"] :is(.barBody nav .active,.sheetbody h2)::after { background: var(--marker); }
+[data-theme="dark"] :is(.symbol,.courseEmblem,.zoneIcon,.primary,.pkExport,.pkAdd,.pkRandom button,.pkBatchSelect [aria-pressed=true],
+.pkCard.picked .pkCheck span,.insRange button[aria-pressed=true],.catKinds button[aria-pressed=true]) {
+  color: #111b25; background: var(--hi); border-color: var(--hi); box-shadow: none;
+}
+[data-theme="dark"] .pkTitle h2 { background: linear-gradient(transparent 58%, var(--marker) 58% 94%, transparent 94%); }
+[data-theme="dark"] .pkCard.picked .pkCardHead { background: var(--tint); }
+[data-theme="dark"] .smartRowHead b { box-shadow: inset 0 -6px var(--marker); }
+[data-theme="dark"] .track { background: var(--lift); }
+[data-theme="dark"] .track div { background: var(--hi); }
+[data-theme="dark"] .meter { background: conic-gradient(var(--hi) var(--part), var(--stroke) var(--part)); }
+[data-theme="dark"] .meter:before { background: var(--paper); }
+[data-theme="dark"] :is(.readerMark,.courseArt,.coverArt,.readerArt) { filter: invert(.93) hue-rotate(180deg); }
+[data-theme="dark"] :is(.pkThumb,.pkFull,.pkFull>button,.paperImages,.solutionPlates) { background: white; color: #1c232c; }
+[data-theme="dark"] .veil { background: #060a10bd; }
+/* 原站若干深墨标签和手绘按钮使用固定颜色，在深色纸面上分别调整。 */
+[data-theme="dark"] :is(.panel,.modal,.sheet) { --blue: #a3ceff; }
+[data-theme="dark"] .pkCard .pkCheck input:not(:checked) + span { color: transparent; border-color: var(--muted); }
+[data-theme="dark"] .pkCard .pkCheck input:checked + span { color: #101a22; }
+[data-theme="dark"] :is(.pkCardHead,.pkLevel,.text,.line,.objective,.objective>span,.railOpen,.railClose,.sheetbody .eyebrow,.sheetbody .en,
+.extraBar>span,.mapEquation .inkMath,.inkRatio>span,.under span,.filter button,.qfield span,.scaleHelp li,.paperLabel span,
+.bankTitle span,.learnTrap,.learnExtra,.guidePage,.mcReason .mcTrap,.fine>span,.history,.learnMark,.chooseHead button,.inkMath,.catRow small) {
+  color: var(--sub);
+}
+[data-theme="dark"] :is(.railOpen,.railClose,.bankTitle button.text,.qfield>span,.learnTrackInner button.text,.learnExtra a.text,
+.paperLabel>span,.mcReason p.mcTrap,.pkCardHead>span:not(.pkIndex),.sheetbody p.en,.guidePages .guidePage,.under span,
+.line,.history,.objective>span,.pair.fine>span) { color: var(--sub); }
+[data-theme="dark"] .bankTitle h2 { background: linear-gradient(transparent 60%, var(--marker) 60% 92%, transparent 92%); }
+[data-theme="dark"] :is(.focusTool,.guidePage,.filter button,.learnMark button,.catPages button,.longReadTag,.status.empty) {
+  background: var(--surface); color: var(--ink); border-color: var(--stroke); box-shadow:none;
+}
+[data-theme="dark"] :is(.filter button.chosen,.filter button:hover,.learnMark button[aria-pressed=true],
+  .learnBar button[aria-pressed=true],.levels button.active,.calcFilter button.on,.editionPicker button.on,
+  .catPages button.on,.edTag,.qty button.on,.qentry button:hover) {
+  background: var(--pale); border-color: var(--edge-ink); color: var(--ink);
+}
+[data-theme="dark"] :is(.primary,.qentry,.primary:hover,.qentry .qstart,.qentry .qmore,.qentry button:enabled:hover,
+  .catKinds button[aria-pressed=true] small,.catKinds button[aria-pressed=true] span,.pkExport:enabled,.pkExport:enabled:hover,
+  .pkRandom button:hover,.pkBatchSelect button[aria-pressed=true]:hover) {
+  color: #0d1720; background: var(--hi); border-color: var(--marker); box-shadow: none;
+}
+[data-theme="dark"] .qentry :is(.qmore,.qstart):enabled:hover { color: #0d1720; background: color-mix(in srgb, var(--hi) 77%, white); }
+[data-theme="dark"] .pkName input::placeholder,[data-theme="dark"] .catFind input::placeholder,
+[data-theme="dark"] .pkFind input::placeholder { color: var(--muted); }
+[data-theme="dark"] .pkCardHead, [data-theme="dark"] .pkLevel { border-color: var(--stroke); }

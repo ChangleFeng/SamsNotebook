@@ -36,3 +36,17 @@ node tools/atlas-data.mjs pack ../AtlasData ../atlas-data-review.js
 网站继续读取 `dist/data/atlas-data.js`。编辑展开的 JSON 或生成候选文件不会自动更改网页。要试用时，先保存原归档的备份，再将候选文件作为 `dist/data/atlas-data.js` 放到本地测试副本中，用 Live Server 检查涉及的页面。结构和路径检查无法判断题目答案或难度是否正确。
 
 展开的数据含个人题库和原题来源，请保存在本地并避免放入公开的网页目录。
+
+## 按学科加载与离线缓存
+
+`dist/data/atlas-data.js` 是维护用的全量数据。更新这个文件后运行以下命令，生成并核对网页实际加载的公共索引 `dist/data/atlas-core.js` 和 `dist/data/banks/` 内的独立学科包。
+
+```sh
+node tools/build-courses.mjs
+node tools/build-courses.mjs --check
+node tools/smoke-test.mjs
+```
+
+公共索引包含每门课的题号与考点关系，未下载的学科也能校验旧备份。公开部署时请从删去私人链接的源数据重新生成分包，避免混用不同发布环境的数据文件。
+
+离线学习依赖 HTTPS 或 localhost 下的 Service Worker 和 Cache Storage。使用左侧「离线学习」保存整门课或该科最近一份试卷。暂停后继续保存时会复用已有题图。浏览器有可能回收离线缓存，外部评分链接仍需联网。用「进度管理」单独备份笔记与复习记录。

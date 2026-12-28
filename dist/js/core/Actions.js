@@ -32,6 +32,7 @@ class Actions {
         Search.courseModal();
         break;
       case 'course':
+        if (!(await CoursePacks.navigate(id))) return;
         Layout.switchTo(
           id,
           ViewState.page === 'compose' && QuestionBank.hasBank(id) ? 'compose' : 'map',
@@ -81,6 +82,7 @@ class Actions {
         Dialogs.dismiss();
         break;
       case 'open':
+        if (Courses.byKey[id] && !(await CoursePacks.navigate(Courses.byKey[id].k))) return;
         TopicDetails.open(id);
         break;
       case 'back': {
@@ -119,6 +121,25 @@ class Actions {
       case 'rubric':
         Levels.rubric();
         break;
+      case 'night':
+        Appearance.toggle();
+        break;
+      case 'offline':
+        Offline.open();
+        break;
+      case 'offlineOpen':
+      case 'offlinePractice':
+        return Offline.study(id, act === 'offlinePractice');
+      case 'offlineSave':
+        return Offline.save(id);
+      case 'offlineStop':
+        if (Offline.task) {
+          Offline.task.paused = true;
+          Offline.task.controller.abort();
+        }
+        break;
+      case 'offlineRemove':
+        return Offline.remove(id);
       case 'manage':
         Backup.manage();
         break;

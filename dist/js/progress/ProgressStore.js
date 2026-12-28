@@ -7,6 +7,7 @@ class ProgressStore {
     events: [],
     notes: {},
     sync: true,
+    scores: [],
     review: [],
     csaReview: [],
     mechReview: [],
@@ -40,6 +41,23 @@ class ProgressStore {
 
   static validTime(x) {
     return Number.isSafeInteger(x) && x > 0 && x <= Date.now() + 86400000;
+  }
+
+  // 旧备份没有 scores。仅保留对错与题目索引，不保存所选选项。
+  static validateScores(scores = []) {
+    const invalid = () => new Error(Language.english ? 'Invalid question scores' : '选择题判分记录损坏');
+    if (!Array.isArray(scores)) throw invalid();
+    const rows = new Map();
+    for (const { id, time, course, topic, ref, correct } of scores) {
+      if (typeof id !== 'string' || !/^[a-z0-9-]{5,60}$/.test(id) ||
+          !ProgressStore.validTime(time) || typeof correct !== 'boolean' ||
+          typeof course !== 'string' || !Object.hasOwn(App.data.reviewIndex, course) ||
+          typeof ref !== 'string' || !Object.hasOwn(App.data.reviewIndex[course], ref) ||
+          typeof topic !== 'string' || !App.data.reviewIndex[course][ref].includes(topic))
+        throw invalid();
+      rows.set(id, { id, time, course, topic, ref, correct });
+    }
+    return [...rows.values()];
   }
 
   // 逐项检查备份格式。保留旧版本的等级、时间和笔记。
@@ -95,6 +113,7 @@ class ProgressStore {
       sync: obj.sync,
       events,
       notes,
+      scores: ProgressStore.validateScores(obj.scores),
       review: ReviewLog.reviewData(obj.review),
       csaReview: ReviewLog.reviewData(obj.csaReview, 'csa'),
       mechReview: ReviewLog.reviewData(obj.mechReview, 'mech'),
@@ -125,6 +144,7 @@ class ProgressStore {
       sync: a.sync,
       events,
       notes,
+      scores: mergeLogs('scores'),
       review: mergeLogs('review'),
       csaReview: mergeLogs('csaReview'),
       mechReview: mergeLogs('mechReview'),

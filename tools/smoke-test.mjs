@@ -81,6 +81,8 @@ async function load(hash = '') {
     atob,
     Blob,
     DecompressionStream,
+    CompressionStream,
+    AbortController,
     Response,
     URL,
     TextEncoder,
@@ -97,17 +99,26 @@ async function load(hash = '') {
       removeItem: (k) => storage.delete(k),
     },
   });
+  const loadedBanks = [];
+  document.head.appendChild = tag => {
+    if (!tag.src) return;
+    const src = new URL(tag.src, dist);
+    assert(src.href.startsWith(new URL('data/banks/', dist).href));
+    loadedBanks.push(src.pathname.split('/').pop());
+    new vm.Script(readFileSync(src, 'utf8'), { filename: fileURLToPath(src) }).runInContext(ctx);
+    tag.onload();
+  };
   // 执行 App.start()，连同解压、建索引、恢复进度和首次渲染都走网站本身的代码。
   for (const script of scripts) await script.runInContext(ctx, { displayErrors: false });
   const page = document.getElementById('page');
   assert.match(page.innerHTML, /id="studio"/, '网站启动失败');
   assert(listeners.has('click'), '没有注册点击事件');
   const app = vm.runInContext(
-    '({ Actions, Courses, ViewState, Levels, PracticeView, QuestionBank, PaperSelection })',
+    '({ Actions, Courses, ViewState, Levels, PracticeView, QuestionBank, PaperSelection, App, CoursePacks, StudyGuides, ReviewLog, PaperFilters, Overview, ReviewPlan, Statistics, HistoryView, CatalogFilters, ProgressStore, PdfExport, PdfLayout, PaperView, SmartPaper, AnswerSheet, Insights, RandomDraw, PaperActions, DrawPicker, PracticeActions, Language, PracticeGroups, Appearance, Offline, Routes, Answers })',
     ctx,
   );
   return {
-    ...app,
+    ...app, loadedBanks,
     page,
     document,
     dispatch(type, target) {
@@ -129,6 +140,7 @@ const {
   PaperSelection,
 } = site;
 assert.equal(ViewState.course, 'stats');
+assert.deepEqual(site.loadedBanks, ['stats.js']);
 assert.equal(document.documentElement.lang, 'zh-CN');
 assert.match(document.title, /^Sam’s Notebook · /);
 assert.match(page.innerHTML, /<span>Sam’s Notebook<\/span>/);
@@ -182,6 +194,8 @@ for (const id of Courses.courseIds) {
   assert.match(page.innerHTML, /data-act="open"/);
 }
 
+assert.equal(site.loadedBanks.length, 9);
+assert.equal(new Set(site.loadedBanks).size, 9);
 const restored = await load('#stats-paper');
 assert.equal(restored.ViewState.page, 'compose');
 assert.deepEqual([...restored.PaperSelection.current().ids], picks);
@@ -249,6 +263,11 @@ paper.dispatch('input', { id: 'pkSearch', value: 'no-matching-question-123456789
 await assertBulkBlocked();
 assert.deepEqual(JSON.parse(storage.get(paper.PaperSelection.paperKey())).ids, outside);
 assert.deepEqual(JSON.parse(storage.get(restored.PaperSelection.paperKey())).ids, picks);
+
+await (await import('./test-smart.mjs')).default(load, assert);
+await (await import('./test-answers.mjs')).default(load, assert);
+await (await import('./test-insights.mjs')).default(load, assert);
+await (await import('./test-packs.mjs')).default(load, assert);
 
 console.log(
   '通过：%d 个脚本，%d 个样式表，%d 门课。语言、自评、抽题、组卷、跨页全选、随机选题和恢复正常。',

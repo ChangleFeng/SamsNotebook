@@ -155,7 +155,7 @@ class CatalogView {
     const pageCount = Math.ceil(n / CatalogFilters.catalogSize);
     c.offset = Math.max(0, Math.min(c.offset, pageCount - 1));
     const start = c.offset * CatalogFilters.catalogSize;
-    const records = new Map(ReviewLog.reviewLog().map((e) => [e.ref, e.value]));
+    const records = ReviewLog.questionStates();
     const match = QuestionLookup.numLookup(c.text);
     const filtered =
       c.cb ||
@@ -271,19 +271,20 @@ class CatalogView {
     const cards = qs
       .slice(start, start + CatalogFilters.catalogSize)
       .map((q) => {
-        const score = records.get(q.id),
+        const state = records.get(q.id),
+          score = state?.last.value,
           u = QuestionBank.primaryUnit(q);
         const status =
           score === undefined
             ? ''
             : '<span class="catMark ' +
-              (score === 2 ? 'good' : '') +
+              (!state.pending ? 'good' : '') +
               '">' +
-              [
-                Language.english ? 'Review later' : '待复测',
-                Language.english ? 'Guessed' : '猜对',
-                Language.english ? 'On my own' : '独立完成',
-              ][score] +
+              (state.pending
+                ? (Language.english ? 'Retry ' : '待复测 ') + state.streak + '/3'
+                : state.streak === 3
+                  ? (Language.english ? 'Mastered' : '已掌握')
+                  : (Language.english ? 'On my own' : '独立完成')) +
               '</span>';
         const names = q.topics.map((k) => k + ' ' + Statistics.statLesson(k).cn).join(' · ');
         const chance = QuestionSources.dualBank()

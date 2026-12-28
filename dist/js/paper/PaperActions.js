@@ -200,6 +200,8 @@ class PaperActions {
       );
       return;
     }
+    if (act.startsWith('pkSmart')) return SmartPaper.action(act, id);
+    if (act === 'pkSwap') return SmartPaper.swap(id);
     if (act === 'pkPickPage' || act === 'pkPickAll' || act === 'pkRandom') {
       if (s.chosen) return;
       const { rows, visible } = PaperView.paperSlice();
@@ -334,6 +336,7 @@ class PaperActions {
       });
     });
     document.addEventListener('input', (e) => {
+      if (ViewState.popup === 'pkSmart') return SmartPaper.edit(e.target);
       if (ViewState.page !== 'compose' || ViewState.popup || ViewState.selectedRow) return;
       if (e.target.id === 'pkRandomCount') {
         PaperSelection.current().randomCount = e.target.value;
@@ -355,6 +358,11 @@ class PaperActions {
     document.addEventListener('keydown', (e) => {
       if (ViewState.page !== 'compose' || e.isComposing || e.ctrlKey || e.metaKey || e.altKey)
         return;
+      if (ViewState.popup === 'pkSmart' && e.key === 'Enter' && e.target?.dataset?.smart === 'count') {
+        e.preventDefault();
+        if (!e.repeat) SmartPaper.update(true);
+        return;
+      }
       if (
         ViewState.popup === 'pkPreview' &&
         ['ArrowLeft', 'ArrowRight'].includes(e.key) &&

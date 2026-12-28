@@ -9,10 +9,7 @@ class App {
     const english = Language.english;
     box.textContent = english ? 'Loading your courses and questions…' : '正在加载课程和题库…';
     try {
-      const bytes = Uint8Array.from(atob(atlasArchive), (ch) => ch.charCodeAt(0));
-      const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
-      const data = await new Response(stream).json();
-      App.mount(data);
+      await App.mount(await CoursePacks.unpack(atlasArchive));
     } catch (error) {
       console.error(App.siteName + ' startup failed', error);
       const msg = english
@@ -29,8 +26,8 @@ class App {
   }
 
   // 数据准备好之后才创建索引和界面。各功能类都通过这里统一启动。
-  static mount(data) {
-    App.data = data;
+  static async mount(data) {
+    App.data = { ...data, answers: {}, assetPaths: {} };
 
     // 准备课程、学案、学科名称和题号索引。
     Language.initDictionary();
@@ -55,7 +52,17 @@ class App {
     Geography.listen();
     PaperActions.listen();
 
-    if (!Routes.openBankRoute(true)) Layout.render();
+    if (!(await Routes.openBankRoute(true))) {
+      if (!(await CoursePacks.navigate(ViewState.course))) {
+        // 上次使用的课程未缓存时仍可离线打开目录，切换到本机已有的课程。
+        const saved = await Offline.available();
+        const fallback = saved.find(id => Object.hasOwn(Courses.catalog, id));
+        if (!fallback) throw Error('Course unavailable');
+        if (!(await CoursePacks.navigate(fallback))) throw Error('Course unavailable');
+        Layout.switchTo(fallback);
+        Search.courseModal();
+      } else Layout.render();
+    }
     BrowserTools.register();
   }
 }

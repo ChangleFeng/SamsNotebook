@@ -1,6 +1,27 @@
 /** 读取题图，处理分页素材，下载练习和自选试卷。 */
 class PdfExport {
-  static async collectPaperImages(items, onProgress = () => {}, cancelled = () => false) {
+  // 共用无损压缩，以保留题图和答案卷中的公式、细线与文字。
+  static async compressPixels(w, h, raw) {
+    const rgb = new Uint8Array(w * h * 3);
+    for (let i = 0, j = 0; i < raw.length; i += 4) {
+      rgb[j++] = raw[i];
+      rgb[j++] = raw[i + 1];
+      rgb[j++] = raw[i + 2];
+    }
+    const stream = new Blob([rgb]).stream().pipeThrough(new CompressionStream('deflate'));
+    return {
+      w,
+      h,
+      pixels: new Uint8Array(await new Response(stream).arrayBuffer()),
+    };
+  }
+
+  static async collectPaperImages(
+    items,
+    onProgress = () => {},
+    cancelled = () => false,
+    imageUrls = null,
+  ) {
     const ctrl = new AbortController(),
       key = ViewState.course;
     const check = () => {
@@ -23,8 +44,8 @@ class PdfExport {
         throw new Error(
           Language.english ? 'Pick questions from this course again' : '请在当前课程重新选题',
         );
-      const urls = PracticeView.imageUrls(q);
-      if (!urls.length && !q.reference)
+      const urls = imageUrls ? imageUrls(q) : PracticeView.imageUrls(q);
+      if (!imageUrls && !urls.length && !q.reference)
         throw new Error(
           (Language.english ? 'Missing ' : '缺少 ') +
             q.id +
@@ -65,18 +86,7 @@ class PdfExport {
         canvas.width = 0;
         canvas.height = 0;
       }
-      const rgb = new Uint8Array(w * h * 3);
-      for (let i = 0, j = 0; i < raw.length; i += 4) {
-        rgb[j++] = raw[i];
-        rgb[j++] = raw[i + 1];
-        rgb[j++] = raw[i + 2];
-      }
-      const stream = new Blob([rgb]).stream().pipeThrough(new CompressionStream('deflate'));
-      return {
-        w,
-        h,
-        pixels: new Uint8Array(await new Response(stream).arrayBuffer()),
-      };
+      return PdfExport.compressPixels(w, h, raw);
     }
     async function pull() {
       while (queue.length) {
@@ -159,7 +169,7 @@ class PdfExport {
       if (current !== PracticeView.session || ViewState.course !== key) return;
       const url = URL.createObjectURL(PdfLayout.create(current.items, loaded));
       const { scope, format } = PracticeView.session.s;
-      const title =
+      const title = current.s.offline ? 'Offline' :
         ViewState.course === 'csp'
           ? format === 'F'
             ? 'Create'

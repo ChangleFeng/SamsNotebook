@@ -125,6 +125,13 @@ class PaperView {
             (Language.english ? 'Move down ' : '下移 ') + q.id,
           ) +
           Dom.button(
+            'pkSwap',
+            Dom.icon('rotate', 15) + (Language.english ? 'Swap' : '一键换题'),
+            'pkSwap',
+            q.id,
+            (Language.english ? 'Swap ' : '一键换题 ') + q.id,
+          ) +
+          Dom.button(
             'pkRemove',
             Dom.icon('close', 15) + (Language.english ? 'Remove' : '移除'),
             '',
@@ -213,6 +220,9 @@ class PaperView {
         ${rows.length > visible.length
           ? `<button type="button" data-act="pkPickPage" class="pkText" ${locked}>${pageText}</button>`
           : ''}
+        <button type="button" data-act="pkSmart" class="pkMore" aria-haspopup="dialog" ${disabled}>
+          ${Dom.icon('options', 16)}${en ? 'Smart builder' : '智能组卷'}
+        </button>
       </div>
       <div class="pkRandom">
         <span id="pkAvailable">${en ? left + ' available' : '还可抽 ' + left + ' 道'}</span>
@@ -365,6 +375,7 @@ class PaperView {
       '><i' +
       (/\.pdf\s*$/i.test(s.name) ? ' hidden' : '') +
       '>.pdf</i></label>' +
+      AnswerSheet.button(locked, !!s.ids.length) +
       '<button type="button" class="pkExport" data-act="pkBuild" ' +
       (!s.ids.length || locked ? 'disabled' : '') +
       '>' +

@@ -23,6 +23,10 @@
     <link rel="stylesheet" href="./styles/paper-builder.css" />
     <link rel="stylesheet" href="./styles/paper-preview.css" />
     <link rel="stylesheet" href="./styles/language.css" />
+    <link rel="stylesheet" href="./styles/answer-sheet.css" />
+    <link rel="stylesheet" href="./styles/paper-smart.css" />
+    <link rel="stylesheet" href="./styles/insights.css" />
+    <link rel="stylesheet" href="./styles/modes.css" />
   </head>
   <body>
     <div id="page"></div>
@@ -33,9 +37,12 @@
     <noscript>请启用 JavaScript 后再打开 Sam’s Notebook。</noscript>
 
     <!-- 题库数据与程序分开存放，避免代码中出现大段图片和题目。 -->
-    <script defer src="./data/atlas-data.js"></script>
+    <script defer src="./js/ui/Appearance.js"></script>
+    <script defer src="./js/core/Offline.js"></script>
+    <script defer src="./data/atlas-core.js"></script>
 
     <!-- 应用启动、导航和事件 -->
+    <script defer src="./js/core/CoursePacks.js"></script>
     <script defer src="./js/core/ViewState.js"></script>
     <script defer src="./js/core/Dom.js"></script>
     <script defer src="./js/core/Routes.js"></script>
@@ -119,6 +126,9 @@
     <script defer src="./js/paper/PaperActions.js"></script>
 
     <!-- 主入口必须最后运行。 -->
+    <script defer src="./js/progress/Insights.js"></script>
+    <script defer src="./js/paper/SmartPaper.js"></script>
+    <script defer src="./js/pdf/AnswerSheet.js"></script>
     <script defer src="./js/core/App.js"></script>
   </body>
 </html>

@@ -112,6 +112,7 @@ class Overview {
             rows.filter((r) => r.u === u),
           ]);
     return (
+      (QuestionBank.hasBank() ? Insights.render(c) : '') +
       (Language.english
         ? '<div class="card panel"><div class="paneltop"><div><h2>Progress</h2><p>'
         : '<div class="card panel"><div class="paneltop"><div><h2>掌握概览</h2><p>已评级 ') +

@@ -1,0 +1,55 @@
+/* 题卷与答案卷分开下载，避免学生卷误带答案。 */
+.pkDock .pkAnswer {
+  min-height: 41px;
+  font-size: 14px;
+}
+.pkDock .pkAnswer:disabled {
+  opacity: .54;
+  cursor: default;
+  box-shadow: none;
+}
+.pkDock .pkCountBtn {
+  min-width: 0;
+}
+.pkDock .pkCountBtn span {
+  min-width: 0;
+}
+.pkDock .pkCountBtn small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (min-width: 741px) {
+  .pkDock {
+    flex-wrap: wrap;
+  }
+  .pkDock .pkName {
+    min-width: 155px;
+  }
+}
+@media (max-width: 740px) {
+  .pkDock:has(.pkAnswer) {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .pkDock:has(.pkAnswer) .pkSummary {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+  }
+  .pkDock:has(.pkAnswer) .pkCountBtn span {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+  }
+  .pkDock:has(.pkAnswer) .pkCountBtn {
+    min-height: 28px;
+  }
+  .pkDock .pkAnswer {
+    min-height: 37px;
+    font-size: 13px;
+    padding: 0 10px;
+  }
+}
+@media (max-width: 380px) {
+  .pkDock :is(.pkAnswer, .pkExport) svg {
+    display: none;
+  }
+}

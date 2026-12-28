@@ -29,7 +29,7 @@ class PaperFilters {
     if (st.chosen && !skipMethod)
       return st.ids.map((id) => QuestionBank.byId[id]).filter(Boolean);
     const marks = f.status
-      ? new Map((ProgressStore.data[ReviewLog.logField()] || []).map((r) => [r.ref, r.value]))
+      ? ReviewLog.marks(ProgressStore.data[ReviewLog.logField()] || [])
       : null;
     const terms = f.text.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const token = /^[a-z]\d{1,4}$/i.test(f.text.trim())

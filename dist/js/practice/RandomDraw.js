@@ -160,6 +160,12 @@ class RandomDraw {
     return a;
   }
 
+  static family(id) {
+    // 避免整题与拆分小问在同一轮重复出现。
+    if (ViewState.course !== 'bc') return id;
+    return { F151: 'F152', F156: 'F152', F161: 'F152', F007: 'F037' }[id] || id;
+  }
+
   // 优先选近期没练过的题目，避免同一原题和它的拆分小问重复出现。
   static pickSet(pool, n, seen = DrawHistory.recent, avoid = []) {
     if (!Number.isInteger(n) || n < 1 || n > pool.length) return [];
@@ -176,18 +182,11 @@ class RandomDraw {
       ...RandomDraw.shuffled(pool.filter((q) => last.has(q.id))),
     ];
     if (ViewState.course !== 'bc') return order.slice(0, n);
-    // A whole problem and a separately indexed part can share a prompt.
-    const family = {
-        F151: 'F152',
-        F156: 'F152',
-        F161: 'F152',
-        F007: 'F037',
-      },
-      seenFamilies = new Set(),
+    const seenFamilies = new Set(),
       pick = [],
       overlap = [];
     for (const q of order) {
-      const k = family[q.id] || q.id;
+      const k = RandomDraw.family(q.id);
       if (seenFamilies.has(k)) {
         overlap.push(q);
         continue;

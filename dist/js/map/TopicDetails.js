@@ -3,6 +3,9 @@ class TopicDetails {
   // 记住来源页，以便关闭详情后回到相同位置。
   static open(key, reset = false) {
     if (!Object.hasOwn(Courses.byKey, key)) return;
+    const subject = Courses.byKey[key].k;
+    if (QuestionBank.hasBank(subject) && !CoursePacks.loaded.has(subject))
+      return CoursePacks.navigate(subject).then(ok => { if (ok) TopicDetails.open(key, reset); });
     if (ViewState.popup) Dialogs.dismiss();
     let r = Courses.byKey[key];
     if (!ViewState.returnView && r.k === ViewState.course && ViewState.page !== 'map')

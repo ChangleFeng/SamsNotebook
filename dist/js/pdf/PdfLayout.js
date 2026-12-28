@@ -1,7 +1,7 @@
 /** 生成可打印的 PDF，控制题间距、页眉、笑脸、题图和分页。 */
 class PdfLayout {
   // 将原题图片按打印尺寸排入页面，使用浏览器本地生成的 PDF 对象。
-  static create(items, loaded, { picked = false } = {}) {
+  static create(items, loaded, { picked = false, solutions = null } = {}) {
     if (!Array.isArray(items) || !items.length)
       throw new Error(Language.english ? ' No questions to download' : '没有可以导出的原题');
     if (!picked && ViewState.course === 'bc' && items.some((q) => !QuestionBank.isEligible(q)))
@@ -219,7 +219,7 @@ class PdfLayout {
       return groups;
     }
     items.forEach((q, qi) => {
-      const urls = PracticeView.imageUrls(q);
+      const urls = solutions ? solutions.get(q.id).panels : PracticeView.imageUrls(q);
       if (!urls?.length) {
         if (!q.reference)
           throw new Error(
@@ -362,7 +362,7 @@ class PdfLayout {
       let code =
         'q\n' +
         span(docName, margin, 813, 292, 10.5, true, navy) +
-        span(paperKind, 336, 813, 100, 8.5, true, muted) +
+        span(solutions ? 'ANSWER KEY' : paperKind, 336, 813, 100, 8.5, true, muted) +
         span(
           items.length + (items.length === 1 ? ' QUESTION' : ' QUESTIONS'),
           453,
@@ -445,6 +445,16 @@ class PdfLayout {
             8,
           );
         y -= caption;
+        const guide = solutions?.get(q.id)?.guide;
+        if (guide && part === 1) {
+          // 第一行包含评分资料标记，打印时保留原卷页码，屏幕上可点按。
+          const link = add(
+            '<< /Type /Annot /Subtype /Link /Rect [' +
+              [margin, num(y - 19), num(pageW - margin), num(y)].join(' ') +
+              '] /Border [0 0 0] /F 0 /A << /S /URI /URI (' + escapePDF(guide) + ') >> >>',
+          );
+          links.push(link + ' 0 R');
+        }
         if (!row.ims.length) {
           code += label(
             'See original paper, page ' + cb.page + ', question ' + cb.num + '.',

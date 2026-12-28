@@ -32,15 +32,17 @@ class Routes {
     ['#geo-frq', ['geo', 'F']],
     ['#geo-samples', ['geo', 'P']],
   ]);
-  static openBankRoute(start = false) {
+  static async openBankRoute(start = false) {
     const hash = typeof location === 'undefined' ? '' : location.hash;
     // A link to a specific paper can also restore the topic it came from.
     const match = /^#geo-(?:(\d+\.\d+)-)?([FMS]\d{2,3})$/i.exec(hash);
+    const manual = /^#([a-z0-9]+)-paper$/.exec(hash);
+    const cbRoute = /^#cb-(p1|p2|mech|em|stats|csp|csa|geo|bc)$/.exec(hash);
+    const requested = match ? 'geo' : manual?.[1] || cbRoute?.[1] || Routes.bankRoutes.get(hash)?.[0];
+    if (!QuestionBank.hasBank(requested || '') || !(await CoursePacks.navigate(requested))) return false;
     const q =
       match && QuestionBank.byCourse.geo.bank.find((row) => row.id === match[2].toUpperCase());
-    const cbRoute = /^#cb-(p1|p2|mech|em|stats|csp|csa|geo|bc)$/.exec(hash);
-    const manual = /^#([a-z0-9]+)-paper$/.exec(hash);
-    if (manual && QuestionBank.hasBank(manual[1])) {
+    if (manual) {
       if (!start) {
         Dialogs.dismiss();
         Dialogs.closeSheet();
